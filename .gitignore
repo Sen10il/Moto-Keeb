@@ -1,0 +1,7 @@
+.venv/
+vial-qmk/
+tools/
+esp32/build/
+esp32/.pio/
+__pycache__/
+*.log

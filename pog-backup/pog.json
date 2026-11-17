@@ -1,0 +1,161 @@
+{
+    "id": "01J44G2G0VPNH9RRTAT442KCYD",
+    "name": "SplitR",
+    "manufacturer": "Dex",
+    "description": "RHS",
+    "tags": [],
+    "controller": "",
+    "keyboardType": "splitOnewire",
+    "wiringMethod": "matrix",
+    "diodeDirection": "COL2ROW",
+    "rows": 2,
+    "cols": 3,
+    "pins": 0,
+    "rowPins": [
+        "16",
+        "17"
+    ],
+    "colPins": [
+        "18",
+        "19",
+        "20"
+    ],
+    "directPins": [],
+    "encoders": [
+        {
+            "pad_a": "2",
+            "pad_b": "3"
+        }
+    ],
+    "layouts": [],
+    "keys": [
+        {
+            "x": 0,
+            "y": 0,
+            "idx": 0
+        },
+        {
+            "x": 1,
+            "y": 0,
+            "idx": 1
+        },
+        {
+            "x": 2,
+            "y": 0,
+            "idx": 2
+        },
+        {
+            "x": 3,
+            "y": 0,
+            "idx": 3
+        },
+        {
+            "x": 4,
+            "y": 0,
+            "idx": 4
+        },
+        {
+            "x": 5,
+            "y": 0,
+            "idx": 5
+        },
+        {
+            "x": 0,
+            "y": 1,
+            "idx": 6
+        },
+        {
+            "x": 1,
+            "y": 1,
+            "idx": 7
+        },
+        {
+            "x": 2,
+            "y": 1,
+            "idx": 8
+        },
+        {
+            "x": 3,
+            "y": 1,
+            "idx": 9
+        },
+        {
+            "x": 4,
+            "y": 1,
+            "idx": 10
+        },
+        {
+            "x": 5,
+            "y": 1,
+            "idx": 11
+        }
+    ],
+    "keymap": [
+        [
+            "KC.MPLY",
+            "KC.VOLU",
+            "KC.CAPS",
+            "KC.Q",
+            "KC.W",
+            "KC.E",
+            "KC.MUTE",
+            "KC.VOLD",
+            "KC.LGUI",
+            "KC.A",
+            "KC.S",
+            "KC.D"
+        ]
+    ],
+    "encoderKeymap": [
+        [
+            [
+                "KC.VOLU",
+                "KC.VOLD"
+            ]
+        ]
+    ],
+    "layers": [
+        {
+            "name": ""
+        }
+    ],
+    "split": true,
+    "splitPinA": "1",
+    "splitPinB": "1",
+    "splitSide": "vbus",
+    "vbusPin": "VBUS_SENSE",
+    "coordMap": [
+        [
+            "008",
+            "007",
+            "006",
+            "003",
+            "004",
+            "005"
+        ],
+        [
+            "011",
+            "010",
+            "009",
+            "000",
+            "001",
+            "002"
+        ]
+    ],
+    "pinPrefix": "gp",
+    "coordMapSetup": false,
+    "rgbPin": "",
+    "rgbNumLeds": 0,
+    "kbFeatures": [
+        "basic",
+        "serial",
+        "oneshot",
+        "tapdance",
+        "holdtap",
+        "mousekeys",
+        "combos",
+        "macros"
+    ],
+    "flashingMode": "automatic",
+    "lastEdited": "2024-07-31 22:23"
+}
