@@ -65,6 +65,13 @@ pads are `3V3 G EN / D+ D- BT`. Flash over USB on these pads before potting; upd
 - **JLC stackup:** order 4-layer JLC04161H-7628 (impedance-controlled is optional). The RF line is 0.33 mm CPWG on L1 over L2.
 - **Brake/neutral sensing assumes a switched +12 V lamp feed.** Ground-switched lamps read high when off. Check your bike's wiring.
 
+## 3D model
+
+`docs/moto_ctl_3D_assembly.step` is the full assembly: board, mask, silk and all 81 parts (404 solids).
+It measures 26 × 22 × 3.9 mm (1.6 mm board plus the 2.2 mm PhotoMOS, the tallest part). Use it to design the
+potting enclosure. Leave room for the wire bundle on the bottom and the u.FL plug on top (about 2.5 mm mated).
+The EasyEDA STEP bodies are aligned to their WRL models by `tools/fix_steps.py`.
+
 ## Regenerating
 
 `tools/build.sh` runs the whole flow (needs `~/eda`). Board size comes from `BOARD_W`/`BOARD_H`
