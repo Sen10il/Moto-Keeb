@@ -1,6 +1,6 @@
 .venv/
 vial-qmk/
-tools/
+/tools/
 esp32/build/
 esp32/.pio/
 __pycache__/
