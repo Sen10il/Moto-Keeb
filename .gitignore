@@ -5,3 +5,8 @@ esp32/build/
 esp32/.pio/
 __pycache__/
 *.log
+hardware/*/*.3dshapes/*.step
+hardware/*/route/try_*/
+hardware/*/route/*.log
+hardware/*/*.kicad_prl
+hardware/*/tools/__pycache__/

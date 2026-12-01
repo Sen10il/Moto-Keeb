@@ -1,0 +1,116 @@
+(footprint "IPEX-SMD_3P-L2.6-W2.6-LS3.0_RF1200001R"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4.762 0)
+		(layer "F.SilkS")
+		(uuid "5b5598cd-3654-4349-9676-bb739d2d6e38")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(property "Value" "IPEX-SMD_3P-L2.6-W2.6-LS3.0_RF1200001R"
+		(at 0 4.762 0)
+		(layer "F.Fab")
+		(uuid "737a29cd-6b3e-45e5-bfa4-256d253a441b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "22f5afdf-2808-4f24-b2a4-921f2cc88531")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e113d569-8545-4774-9696-e027f142893f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part" "C47986640"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cd7a373e-d7fa-4067-b766-d5d858fb4f74")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "1a5378bf-9cc7-423c-b349-d54f1efed995")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at 0 -0.76 180)
+		(size 1 1.05)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3b5476fe-ee79-4155-bb41-476906dbfeb4")
+	)
+	(pad "2" smd rect
+		(at -1.3 0.76 270)
+		(size 2.2 1.05)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "00091631-669a-4b57-9f05-2834bb288f0b")
+	)
+	(pad "3" smd rect
+		(at 1.3 0.76 270)
+		(size 2.2 1.05)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "e3499d65-edf3-412c-a9e6-3132fc0dffbf")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/moto_ctl.3dshapes/IPEX-SMD_3P-L2.6-W2.6-LS3.0_RF1200001R.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 270)
+		)
+	)
+	(fp_rect
+		(start -1.925 -1.385)
+		(end 1.925 2.185)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+)

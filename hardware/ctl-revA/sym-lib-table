@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "moto_ctl")(type "KiCad")(uri "${KIPRJMOD}/moto_ctl.kicad_sym")(options "")(descr ""))
+)

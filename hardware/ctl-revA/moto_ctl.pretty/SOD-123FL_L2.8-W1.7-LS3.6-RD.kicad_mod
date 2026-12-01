@@ -1,0 +1,110 @@
+(footprint "SOD-123FL_L2.8-W1.7-LS3.6-RD"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(layer "F.SilkS")
+		(uuid "0caf3589-b618-4e5d-844a-dfc731075cda")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(property "Value" "SOD-123FL_L2.8-W1.7-LS3.6-RD"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "b1e310dc-2bb1-4174-aadb-a81dd927076e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2c7f006d-ecd6-4554-ad83-a17198f1c1fa")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "47d95361-4046-4d9b-b554-f7b1aa156fcd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part" "C604670"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2ca73def-e53c-4e8d-a68f-a43ee929dbf0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "3b16b8c3-4bc1-47cb-97b3-5b75c0f3edf4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.58 0 180)
+		(size 0.93 0.96)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f662a03c-cf84-474e-8a90-ac7dee50795a")
+	)
+	(pad "2" smd rect
+		(at 1.58 0 180)
+		(size 0.93 0.96)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "defbc042-381c-456c-8008-dbf8e3fcf050")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/moto_ctl.3dshapes/SOD-123FL_L2.8-W1.7-LS3.6-RD.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(fp_rect
+		(start -2.145 -0.975)
+		(end 2.145 0.975)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+)
