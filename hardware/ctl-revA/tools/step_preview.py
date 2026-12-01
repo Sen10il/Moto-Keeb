@@ -48,8 +48,40 @@ def color_of(shape, fallback):
 tris, cols = [], []
 
 
+IC = (0.13, 0.13, 0.14)            # sentinel from guess_colour for package bodies
+BODY_GREY = (0.36, 0.36, 0.38)
+SILVER = (0.80, 0.80, 0.82)
+
+
+def solid_colours(shape):
+    """For packaged parts: largest solid = moulded body (grey), the rest = leads/tabs (silver)."""
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+    from OCP.TopAbs import TopAbs_SOLID
+    sols = []
+    ex = TopExp_Explorer(shape, TopAbs_SOLID)
+    while ex.More():
+        s_ = ex.Current()
+        b = Bnd_Box()
+        BRepBndLib.Add_s(s_, b, False)
+        m, M = b.CornerMin(), b.CornerMax()
+        sols.append((s_, (M.X() - m.X()) * (M.Y() - m.Y()) * (M.Z() - m.Z())))
+        ex.Next()
+    if len(sols) < 2:
+        return None
+    big = max(v for _, v in sols)
+    return [(s_, BODY_GREY if v == big else SILVER) for s_, v in sols]
+
+
 def mesh(shape, loc, base):
     """Triangulate the prototype shape (so face colours resolve), then place it with loc."""
+    if base == IC:
+        parts = solid_colours(shape)
+        if parts:
+            for s_, rgb in parts:
+                mesh(s_, loc, rgb)
+            return
+        base = BODY_GREY
     BRepMesh_IncrementalMesh(shape, 0.05, False, 0.4, True)
     T0 = loc.Transformation()
     base = color_of(shape, base)
