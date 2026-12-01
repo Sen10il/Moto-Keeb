@@ -29,6 +29,11 @@ python3 tools/gen_fab.py 2>&1 | grep -v "memory leak"
 (unset PYTHONPATH; ~/stepvenv/bin/python tools/fix_steps.py >/dev/null 2>&1)   # align EasyEDA STEP bodies to their WRL
 kicad-cli pcb export step --subst-models --include-silkscreen --include-soldermask -f \
     -o docs/moto_ctl_3D_assembly.step $P.kicad_pcb >/dev/null 2>&1
-(unset PYTHONPATH; ~/stepvenv/bin/python tools/step_preview.py docs/moto_ctl_3D_assembly.step docs/pcb_3d.png >/dev/null 2>&1)
+kicad-cli pcb export step --board-only --include-pads --include-silkscreen --include-soldermask -f \
+    -o route/bare_board.step $P.kicad_pcb >/dev/null 2>&1
+(unset PYTHONPATH; SP=tools/step_preview.py; PY=~/stepvenv/bin/python
+ $PY $SP docs/moto_ctl_3D_assembly.step docs/pcb_3d.png >/dev/null 2>&1
+ $PY $SP route/bare_board.step docs/pcb_3d_bare_top.png >/dev/null 2>&1
+ $PY $SP route/bare_board.step docs/pcb_3d_bare_bottom.png -35 38 --bottom >/dev/null 2>&1)
 kicad-cli sch export pdf -o docs/schematic.pdf $P.kicad_sch >/dev/null
 echo "fab/ and docs/ written"

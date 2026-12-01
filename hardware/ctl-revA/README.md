@@ -65,14 +65,22 @@ pads are `3V3 G EN / D+ D- BT`. Flash over USB on these pads before potting; upd
 - **JLC stackup:** order 4-layer JLC04161H-7628 (impedance-controlled is optional). The RF line is 0.33 mm CPWG on L1 over L2.
 - **Brake/neutral sensing assumes a switched +12 V lamp feed.** Ground-switched lamps read high when off. Check your bike's wiring.
 
-## 3D model
+## 3D model and pictures
 
-`docs/moto_ctl_3D_assembly.step` is the full assembly: board, mask, silk and all 81 parts (404 solids).
-It measures 26 × 22 × 3.9 mm (1.6 mm board plus the 2.2 mm PhotoMOS, the tallest part). Use it to design the
-potting enclosure. Leave room for the wire bundle on the bottom and the u.FL plug on top (about 2.5 mm mated).
-The EasyEDA STEP bodies are aligned to their WRL models by `tools/fix_steps.py`, which keeps their colours.
-`docs/pcb_3d.png` is a shareable render of the STEP (`tools/step_preview.py`). Most part colours are inferred
-from size, because KiCad's STEP export carries only a few of them.
+| Assembled | Bare board, top | Bare board, bottom (wire pads) |
+|---|---|---|
+| ![assembled](docs/pcb_3d.png) | ![bare top](docs/pcb_3d_bare_top.png) | ![bare bottom](docs/pcb_3d_bare_bottom.png) |
+
+`docs/moto_ctl_3D_assembly.step` is the full assembly: board, mask, silk and all 81 parts, 26 × 22 × 3.9 mm.
+Use it to design the potting enclosure. Leave room for the wire bundle on the bottom and the u.FL plug on top
+(about 2.5 mm mated).
+
+**Visually improved colour model (2026-12-01):** the part models now keep their own colours
+(`tools/fix_steps.py` wraps each aligned EasyEDA model instead of rewriting it). The pictures above come from
+`tools/step_preview.py`: package bodies grey, leads silver, passives tan, gold pads, green mask, white silkscreen.
+Most part colours are inferred from size, because KiCad's STEP export carries only a few of them. KiCad's own
+`pcb render` can't load part models in the user-space install on the build VM, which is why the renders come
+from the STEP.
 
 ## Regenerating
 

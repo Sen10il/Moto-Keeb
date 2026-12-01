@@ -10,3 +10,4 @@ hardware/*/route/try_*/
 hardware/*/route/*.log
 hardware/*/*.kicad_prl
 hardware/*/tools/__pycache__/
+hardware/*/route/bare_board.step
