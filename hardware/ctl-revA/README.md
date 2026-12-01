@@ -70,7 +70,9 @@ pads are `3V3 G EN / D+ D- BT`. Flash over USB on these pads before potting; upd
 `docs/moto_ctl_3D_assembly.step` is the full assembly: board, mask, silk and all 81 parts (404 solids).
 It measures 26 × 22 × 3.9 mm (1.6 mm board plus the 2.2 mm PhotoMOS, the tallest part). Use it to design the
 potting enclosure. Leave room for the wire bundle on the bottom and the u.FL plug on top (about 2.5 mm mated).
-The EasyEDA STEP bodies are aligned to their WRL models by `tools/fix_steps.py`.
+The EasyEDA STEP bodies are aligned to their WRL models by `tools/fix_steps.py`, which keeps their colours.
+`docs/pcb_3d.png` is a shareable render of the STEP (`tools/step_preview.py`). Most part colours are inferred
+from size, because KiCad's STEP export carries only a few of them.
 
 ## Regenerating
 
