@@ -23,7 +23,7 @@ def part(ref, sym, value, fp, lcsc, block, pins, nc=(), mpn="", bom=True, side="
 # ------------------------------------------------------------------ catalogue (LCSC, JLC basic where possible)
 R0402 = {"10k": "C25744", "47k": "C25792", "100k": "C25741", "33k": "C25779", "22k": "C25768",
          "2.2k": "C25879", "330R": "C25104", "22R": "C25092"}
-R0805 = {"100k": "C149504", "27k": "C17593", "47k": "C17713"}     # 150 V parts for the 12 V side
+R0805 = {"100k": "C149504", "33k": "C17633", "47k": "C17713"}     # 150 V parts for the 12 V side
 CAPS = {  # key: (value text, LCSC, footprint)
     "100n": ("100nF 50V", "C307331", "C0402"), "1u": ("1uF 25V", "C52923", "C0402"),
     "10u": ("10uF 6.3V", "C15525", "C0402"), "22u": ("22uF 6.3V 0603", "C59461", "C0603"),
@@ -54,8 +54,8 @@ SOD523 = "SOD-523_L1.2-W0.8-LS1.6-RD"
 # VBAT/VREV is rated >=150 V. Reverse battery -> D2 (1 kV) blocks. Cold crank to ~6 V -> runs.
 B1 = "front"
 part("D1", "Device:D_TVS", "SMAJ90CA", "SMA_L4.4-W2.6-LS5.0-BI", "C173496", B1,
-     {"1": "VBAT", "2": "GND"}, mpn="SMAJ90CA bidirectional 400 W")
-cap("C1", "10n100", "VBAT", "GND", B1)
+     {"1": "VREV", "2": "GND"}, mpn="SMAJ90CA 400 W; after D2, so it only ever sees positive pulses")
+cap("C1", "10n100", "VREV", "GND", B1)
 part("D2", "Device:D", "S1MFL 1kV", "SOD-123FL_L2.8-W1.7-LS3.6-RD", "C604670", B1,
      {"1": "VREV", "2": "VBAT"}, mpn="S1MFL 1 A 1 kV (reverse battery / negative pulses)")
 part("Q1", "Transistor_FET:AO3401A", "Si2325DS", "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR-3", "C60773", B1,
@@ -82,8 +82,8 @@ part("U1", f"{P}:LMR51606", "LMR51606YF", SOT23_6, "C22439294", B2,
      mpn="TI LMR51606YFDBVR 4-65 V 0.6 A 1.1 MHz")
 cap("C3", "100n", "VBUCK", "GND", B2)
 cap("C4", "100n", "BOOT", "SW", B2)
-part("L1", "Device:L", "4.7uH 1A", "L1008", "C91237", B2, {"1": "SW", "2": "3V3"},
-     mpn="Sunlord MLP2520S4R7MT0S1")
+part("L1", "Device:L", "10uH 0.7A", "L1008", "C191565", B2, {"1": "SW", "2": "3V3"},
+     mpn="Sunlord MLP2520S100MT0S1 (TI table: 8.2 uH at 1.1 MHz / 3.3 V)")
 res("R4", "100k", "3V3", "FB", B2)
 res("R5", "33k", "FB", "GND", B2)           # 0.8 V x (1 + 100/33) = 3.22 V
 cap("C5", "22u", "3V3", "GND", B2)
@@ -141,9 +141,10 @@ for i, (pad, rv) in enumerate((("AUX1_IN", "10k"), ("AUX2_IN", "22k"), ("AUX3_IN
     res(f"R{18 + i}", rv, pad, "AUX_S", B5)
 res("R22", "47k", "3V3", "AUX_S", B5)
 cap("C28", "100n", "AUX_S", "GND", B5)
-# 12 V level senses (brake light feed, neutral lamp wire): 27k/10k divider, trip ~9 V.
+# 12 V level senses (brake light feed, neutral lamp wire): 33k/10k divider: 14.6 V -> 3.40 V (below the
+# 3.22 V rail + diode drop, so nothing is injected); reads high above ~10.4 V (VIH = 0.75 x 3.22 V).
 for i, (pad, s) in enumerate((("BRAKE_IN", "BRAKE_S"), ("NEUT_IN", "NEUT_S"))):
-    res(f"R{23 + 2 * i}", "27k", pad, s, B5, big=True)
+    res(f"R{23 + 2 * i}", "33k", pad, s, B5, big=True)
     res(f"R{24 + 2 * i}", "10k", s, "GND", B5)
     cap(f"C{29 + i}", "10n", s, "GND", B5)
 part("U3", f"{P}:SRV05-4", "SRV05-4", SOT23_6, "C13612", B5,
@@ -208,8 +209,9 @@ BLOCKS = {
 NOTES = {
     "front": ["VBAT must come from a fused circuit: fit a 1 A inline fuse at the harness tap (no fuse on a potted board).",
               "Q1 conducts normally (gate held by R1, clamped by D3). Above ~34 V on VREV, D4+R3 turn Q2 on,",
-              "which shorts Q1 gate-source: the load dump is blocked, not absorbed. D1 (Vbr 100 V) only clips",
-              "fast ISO 7637 spikes. D2 blocks reverse battery and negative pulses. D5 catches the trip delay."],
+              "which shorts Q1 gate-source: the load dump is blocked, not absorbed. D2 (1 kV) blocks reverse",
+              "battery and every negative pulse, so D1 (Vbr 100 V, after D2) only clips positive ISO 7637 spikes.",
+              "D5 catches the trip delay. Deep cold crank (<~7 V) may reset the board (Q1 Vgs(th) up to -4.5 V)."],
     "buck": ["LMR51606YF: 4-65 V in, 1.1 MHz FPWM, EN tied to VIN. VOUT = 0.8 x (1 + R4/R5) = 3.22 V."],
     "mcu": ["Strap pins: GPIO9 = left lever (hold it at power-up = USB download mode), GPIO8 = mesh TX",
             "(pulled up), GPIO2 = AUX ladder node (pulled up). USB on test pads only; OTA updates after potting.",
@@ -218,7 +220,7 @@ NOTES = {
     "rf": ["Resin detunes PCB antennas, so the antenna is external via IPEX. 50 ohm CPWG on L1 over the L2 GND plane.",
            "C17/L4/C18 are Espressif's starting values; tune on the first board (S11 -> 35+j0 at the chip)."],
     "in": ["Levers / encoder A,B: switch to GND. AUX1-3 + encoder push: one ADC pin, 10k/22k/47k/100k ladder.",
-           "Brake / neutral: 12 V lamp feeds via 27k/10k (high above ~9 V). U3 clamps the 12 V senses and levers."],
+           "Brake / neutral: 12 V lamp feeds via 33k/10k (high above ~10.4 V; 14.6 V -> 3.4 V). U3 clamps the 12 V senses and levers."],
     "out": ["PhotoMOS contacts are isolated: wire them across the garage-remote button and the dashcam event button.",
             "60 V / 100 mA max. GPIO4/5 have no power-up glitches, so outputs stay off through reset."],
     "uart": ["2.2k series on every line (wire shorted to 14.6 V -> < 5 mA into U6). 3.3 V logic, 115200 baud."],

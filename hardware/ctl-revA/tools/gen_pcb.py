@@ -100,8 +100,8 @@ def setup_rules(board):
         nc = pcbnew.NETCLASS(name)
         nc.SetTrackWidth(mm(width))
         nc.SetClearance(mm(clr))
-        nc.SetViaDiameter(mm(0.6 if width >= 0.4 else 0.45))
-        nc.SetViaDrill(mm(0.3 if width >= 0.4 else 0.2))
+        nc.SetViaDiameter(mm(0.45))                      # one via size everywhere (all nets < 0.5 A)
+        nc.SetViaDrill(mm(0.2))
         ns.SetNetclass(name, nc)
         for n in nets:
             ns.SetNetclassPatternAssignment(D.pcb_net(n), name)

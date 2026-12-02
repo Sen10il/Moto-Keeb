@@ -35,18 +35,18 @@
     (boundary
       (path pcb 0  125290 -50002.5  125465 -50042.5  125627 -50120.5  125767 -50232.5
             125880 -50373  125957 -50534.9  125997 -50710.1  126000 -50800
-            126000 -70200  125997 -70289.9  125957 -70465.1  125880 -70627
-            125767 -70767.5  125627 -70879.5  125465 -70957.5  125290 -70997.5
-            125200 -71000  100800 -71000  100710 -70997.5  100535 -70957.5
-            100373 -70879.5  100233 -70767.5  100120 -70627  100043 -70465.1
-            100003 -70289.9  100000 -70200  100000 -50800  100003 -50710.1
+            126000 -71200  125997 -71289.9  125957 -71465.1  125880 -71627
+            125767 -71767.5  125627 -71879.5  125465 -71957.5  125290 -71997.5
+            125200 -72000  100800 -72000  100710 -71997.5  100535 -71957.5
+            100373 -71879.5  100233 -71767.5  100120 -71627  100043 -71465.1
+            100003 -71289.9  100000 -71200  100000 -50800  100003 -50710.1
             100043 -50534.9  100120 -50373  100233 -50232.5  100373 -50120.5
             100535 -50042.5  100710 -50002.5  100800 -50000  125200 -50000
             125290 -50002.5)
     )
-    (plane GND (polygon In1.Cu 0  100000 -50000  126000 -50000  126000 -71000  100000 -71000
+    (plane GND (polygon In1.Cu 0  100000 -50000  126000 -50000  126000 -72000  100000 -72000
             100000 -50000))
-    (via "Via[0-3]_450:200_um" "Via[0-3]_600:300_um")
+    (via "Via[0-3]_450:200_um")
     (rule
       (width 150)
       (clearance 120)
@@ -54,217 +54,246 @@
     )
   )
   (placement
-    (component "moto_ctl:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
-      (place Q2 103153.333000 -62983.333000 front -90.000000 (PN MMBTA92))
-    )
-    (component moto_ctl:C0201
-      (place C17 110700.000000 -57480.000000 front 90.000000 (PN "1.5pF C0G 0201"))
-    )
-    (component moto_ctl:C0402
-      (place C26 100850.000000 -61769.999000 front 90.000000 (PN "10nF 100V"))
-      (place C21 119424.999000 -69550.000000 front 90.000000 (PN "10nF 100V"))
-      (place C1 100840.000000 -64150.000000 front 90.000000 (PN "10nF 100V"))
-      (place C16 111650.000000 -54170.000000 front 90.000000 (PN "12pF C0G"))
-      (place C9 110350.000000 -59220.000000 front 90.000000 (PN "10uF 6.3V"))
-      (place C28 107520.000000 -57050.000000 front 90.000000 (PN "100nF 50V"))
-      (place C23 120345.000000 -59950.000000 front 90.000000 (PN "10nF 100V"))
-      (place C3 113650.000000 -64700.000000 front -90.000000 (PN "100nF 50V"))
-      (place C22 120405.000000 -67550.000000 front 90.000000 (PN "10nF 100V"))
-      (place C13 117680.000000 -59350.000000 front 90.000000 (PN "1uF 25V"))
-      (place C7 108120.000000 -59050.000000 front 90.000000 (PN "10uF 6.3V"))
-      (place C4 119150.000000 -65250.000000 front 90.000000 (PN "100nF 50V"))
-      (place C10 109250.000000 -59220.000000 front 90.000000 (PN "100nF 50V"))
-      (place C12 117680.000000 -61250.000000 front 90.000000 (PN "100nF 50V"))
-    )
     (component moto_ctl:R0402
-      (place R11 109712.833000 -66681.000000 front 90.000000 (PN 47k))
-      (place R15 120366.250000 -65622.500000 front 90.000000 (PN 47k))
-      (place R29 115943.333000 -52868.666000 front 90.000000 (PN 2.2k))
-      (place R13 119277.399000 -67255.200000 front 90.000000 (PN 47k))
-      (place R21 102756.773000 -59671.976000 front 90.000000 (PN 100k))
-      (place R33 118950.000000 -58780.000000 front -90.000000 (PN 10k))
-      (place R22 107920.000000 -61050.000000 front 90.000000 (PN 47k))
-      (place R26 103834.222000 -52174.888000 front -90.000000 (PN 10k))
-      (place R5 120350.000000 -61950.000000 front 90.000000 (PN 33k))
-    )
-    (component moto_ctl:R0402::1
-      (place R14 121020.000000 -69750.000000 front 180.000000 (PN 10k))
-      (place R20 102200.523000 -58114.475000 front 0.000000 (PN 47k))
-      (place R30 117496.666000 -52868.666000 front 180.000000 (PN 2.2k))
-      (place R2 115888.610000 -51333.110000 front 0.000000 (PN 47k))
-      (place R31 119600.000000 -52779.000000 front 180.000000 (PN 2.2k))
-      (place R10 113400.000000 -69550.000000 front 180.000000 (PN 10k))
-      (place R16 123560.000000 -69750.000000 front 180.000000 (PN 10k))
-      (place R4 119550.000000 -63550.000000 front 180.000000 (PN 100k))
-      (place R17 121746.250000 -53722.500000 front 180.000000 (PN 47k))
-      (place R8 106225.000000 -61510.000000 front 180.000000 (PN 22R))
-      (place R32 113870.000000 -51968.666000 front 180.000000 (PN 2.2k))
-      (place R6 109320.000000 -63150.000000 front 0.000000 (PN 10k))
-      (place R12 117339.999000 -69750.000000 front 180.000000 (PN 10k))
-      (place R19 103427.666000 -55757.333000 front 0.000000 (PN 22k))
-      (place R18 105456.000000 -55744.000000 front 0.000000 (PN 10k))
-      (place R27 123765.000000 -53745.000000 front 0.000000 (PN 330R))
-      (place R24 111729.777000 -52686.000000 front 0.000000 (PN 10k))
-      (place R7 107275.000000 -62710.000000 front 180.000000 (PN 22R))
-      (place R28 123215.000000 -52484.999000 front 0.000000 (PN 330R))
-    )
-    (component moto_ctl:C0402::1
-      (place C29 105422.277000 -52636.000000 front 180.000000 (PN "10nF 50V"))
-      (place C25 101250.000000 -59230.000000 front 180.000000 (PN "10nF 100V"))
-      (place C20 115385.000000 -69650.000000 front 0.000000 (PN "10nF 100V"))
-      (place C30 105334.222000 -51417.388000 front 0.000000 (PN "10nF 50V"))
-      (place C27 101450.000000 -55510.000000 front 180.000000 (PN "10nF 100V"))
-      (place C14 111320.000000 -63150.000000 front 0.000000 (PN "1uF 25V"))
-      (place C11 113250.000000 -63180.000000 front 0.000000 (PN "100nF 50V"))
-      (place C8 109920.000000 -61950.000000 front 180.000000 (PN "100nF 50V"))
-      (place C15 114450.000000 -53070.000000 front 0.000000 (PN "12pF C0G"))
-      (place C24 101250.000000 -56690.000000 front 180.000000 (PN "10nF 100V"))
+      (place R26 112923.111000 -53197.111000 front -90.000000 (PN 10k))
+      (place R8 107025.000000 -59610.000000 front -90.000000 (PN 22R))
+      (place R17 120357.500000 -65926.250000 front 90.000000 (PN 47k))
+      (place R24 103885.333000 -54041.555000 front 90.000000 (PN 10k))
+      (place R18 102262.000000 -55650.000000 front 90.000000 (PN 10k))
+      (place R10 113400.000000 -70750.000000 front 90.000000 (PN 10k))
+      (place R13 119126.399000 -70618.200000 front 90.000000 (PN 47k))
+      (place R14 120620.000000 -70750.000000 front 90.000000 (PN 10k))
+      (place R29 120143.333000 -59402.000000 front 90.000000 (PN 2.2k))
+      (place R30 119896.666000 -52802.000000 front 90.000000 (PN 2.2k))
+      (place R33 118950.000000 -59280.000000 front -90.000000 (PN 10k))
+      (place R16 123160.000000 -70750.000000 front 90.000000 (PN 10k))
+      (place R5 120350.000000 -62450.000000 front 90.000000 (PN 33k))
+      (place R12 116939.999000 -70550.000000 front 90.000000 (PN 10k))
+      (place R31 121000.000000 -52954.000000 front 90.000000 (PN 2.2k))
+      (place R11 115857.000000 -70603.500000 front 90.000000 (PN 47k))
+      (place R20 101066.285000 -55631.666000 front 90.000000 (PN 47k))
+      (place R21 102791.285000 -66987.916000 front 90.000000 (PN 100k))
+      (place R2 102693.125000 -69045.758000 front 90.000000 (PN 47k))
+      (place R19 101492.000000 -63161.666000 front -90.000000 (PN 22k))
     )
     (component moto_ctl:R0805
-      (place R3 118707.314000 -51235.481000 front 0.000000 (PN "47k 0805"))
-      (place R23 104677.333000 -54152.000000 front 0.000000 (PN "27k 0805"))
-      (place R1 108261.666000 -51196.666000 front 0.000000 (PN "100k 0805"))
+      (place R3 123447.708000 -52537.752000 front 180.000000 (PN "47k 0805"))
+      (place R1 104615.000000 -51947.500000 front 0.000000 (PN "100k 0805"))
+      (place R25 117357.333000 -52985.333000 front 180.000000 (PN "33k 0805"))
+    )
+    (component moto_ctl:C0402
+      (place C22 121820.000000 -70735.000000 front -90.000000 (PN "10nF 100V"))
+      (place C10 109250.000000 -59720.000000 front 90.000000 (PN "100nF 50V"))
+      (place C20 114600.000000 -70535.000000 front -90.000000 (PN "10nF 100V"))
+      (place C23 124360.000000 -70735.000000 front -90.000000 (PN "10nF 100V"))
+      (place C30 111323.111000 -52689.611000 front 90.000000 (PN "10nF 50V"))
+      (place C21 118039.999000 -70635.000000 front -90.000000 (PN "10nF 100V"))
+      (place C7 108120.000000 -59550.000000 front 90.000000 (PN "10uF 6.3V"))
+      (place C3 113650.000000 -65200.000000 front -90.000000 (PN "100nF 50V"))
+      (place C1 106600.000000 -63200.000000 front 90.000000 (PN "10nF 100V"))
+      (place C4 119150.000000 -65750.000000 front 90.000000 (PN "100nF 50V"))
+      (place C16 111650.000000 -54670.000000 front 90.000000 (PN "12pF C0G"))
+      (place C9 110350.000000 -59720.000000 front 90.000000 (PN "10uF 6.3V"))
+      (place C28 107520.000000 -57550.000000 front 90.000000 (PN "100nF 50V"))
+      (place C13 117680.000000 -59850.000000 front 90.000000 (PN "1uF 25V"))
+      (place C25 100850.000000 -59730.000000 front 90.000000 (PN "10nF 100V"))
+      (place C12 117680.000000 -61750.000000 front 90.000000 (PN "100nF 50V"))
+    )
+    (component moto_ctl:R0402::1
+      (place R4 119550.000000 -64050.000000 front 180.000000 (PN 100k))
+      (place R28 122615.000000 -54184.999000 front 0.000000 (PN 330R))
+      (place R6 109320.000000 -63650.000000 front 0.000000 (PN 10k))
+      (place R15 119727.500000 -67526.250000 front 180.000000 (PN 47k))
+      (place R7 105475.000000 -54410.000000 front 180.000000 (PN 22R))
+      (place R22 107520.000000 -61150.000000 front 0.000000 (PN 47k))
+      (place R27 119765.000000 -68645.000000 front 0.000000 (PN 330R))
+      (place R32 114470.000000 -52302.000000 front 180.000000 (PN 2.2k))
     )
     (component "moto_ctl:SOD-123FL_L2.8-W1.8-LS3.7-RD-1"
-      (place D5 109420.000000 -68850.000000 front 0.000000 (PN SMF33A))
-    )
-    (component "moto_ctl:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
-      (place U6 118890.000000 -55626.000000 front -90.000000 (PN "SRV05-4"))
-      (place U3 105042.000000 -58606.000000 front 90.000000 (PN "SRV05-4"))
-    )
-    (component moto_ctl:R0805::1
-      (place R25 101890.666000 -53118.666000 front 90.000000 (PN "27k 0805"))
-    )
-    (component moto_ctl:C0805
-      (place C2 110983.333000 -64710.000000 front 180.000000 (PN "4.7uF 50V"))
-    )
-    (component "moto_ctl:L0402-RD"
-      (place FB1 111520.555000 -66223.333000 front 0.000000 (PN "600R@100MHz 0.9A"))
-      (place L2 109720.000000 -60700.000000 front 0.000000 (PN 2nH))
-    )
-    (component "moto_ctl:IPEX-SMD_3P-L2.6-W2.6-LS3.0_RF1200001R"
-      (place J1 108600.000000 -54500.000000 front 180.000000 (PN IPEX/u.FL))
-    )
-    (component "moto_ctl:TQFN-32_L5.0-W5.0-P0.50-TL-EP3.7"
-      (place U2 114000.000000 -59500.000000 front 0.000000 (PN "ESP32-C3FH4X"))
-    )
-    (component moto_ctl:C0201::1
-      (place C18 108870.000000 -56700.000000 front 0.000000 (PN "1.5pF C0G 0201"))
-      (place L4 109750.000000 -57750.000000 front 180.000000 (PN "2.7nH 0201"))
-    )
-    (component "moto_ctl:SOD-123FL_L2.8-W1.7-LS3.6-RD"
-      (place D2 102640.000000 -66250.000000 front 180.000000 (PN "S1MFL 1kV"))
-    )
-    (component "moto_ctl:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR::1"
-      (place U1 116400.000000 -64500.000000 front 0.000000 (PN LMR51606YF))
-    )
-    (component moto_ctl:C0603
-      (place C5 118020.000000 -67650.000000 front 90.000000 (PN "22uF 6.3V 0603"))
-      (place C6 119080.000000 -61250.000000 front 90.000000 (PN "22uF 6.3V 0603"))
-    )
-    (component "moto_ctl:SOD-523_L1.2-W0.8-LS1.6-RD"
-      (place D4 121400.000000 -51900.000000 front 90.000000 (PN 33V))
-    )
-    (component "moto_ctl:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR-3"
-      (place Q1 106820.000000 -65650.000000 front 90.000000 (PN Si2325DS))
-    )
-    (component "moto_ctl:SMA_L4.4-W2.6-LS5.0-BI"
-      (place D1 103640.000000 -69150.000000 front 0.000000 (PN SMAJ90CA))
-    )
-    (component "moto_ctl:L0402-RD::1"
-      (place L3 115850.000000 -55220.000000 front 90.000000 (PN 24nH))
-    )
-    (component "moto_ctl:SOP-4_L4.1-W3.8-P2.54-LS6.1-BL"
-      (place U4 123350.000000 -57960.000000 front 0.000000 (PN CPC1017N))
-      (place U5 123350.000000 -65439.999000 front 0.000000 (PN CPC1017N))
+      (place D5 103960.000000 -60847.500000 front 0.000000 (PN SMF33A))
     )
     (component "moto_ctl:CRYSTAL-SMD_4P-L2.0-W1.6-BL"
-      (place Y1 113750.000000 -55020.000000 front 180.000000 (PN "40MHz 10ppm 9pF"))
+      (place Y1 113750.000000 -55520.000000 front 180.000000 (PN "40MHz 10ppm 9pF"))
     )
-    (component "moto_ctl:SOD-523_L1.2-W0.8-LS1.6-RD::1"
-      (place D3 111396.388000 -51318.888000 front 180.000000 (PN 12V))
+    (component "moto_ctl:L0402-RD"
+      (place L3 115850.000000 -55720.000000 front 90.000000 (PN 24nH))
+      (place FB1 107700.555000 -62955.833000 front -90.000000 (PN "600R@100MHz 0.9A"))
+    )
+    (component "moto_ctl:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
+      (place U1 116400.000000 -65000.000000 front 0.000000 (PN LMR51606YF))
+    )
+    (component moto_ctl:C0201
+      (place C17 110700.000000 -57980.000000 front 90.000000 (PN "1.5pF C0G 0201"))
     )
     (component moto_ctl:L1008
-      (place L1 115050.000000 -67650.000000 front 0.000000 (PN "4.7uH 1A"))
+      (place L1 115050.000000 -68150.000000 front 0.000000 (PN "10uH 0.7A"))
     )
-    (component moto_ctl:WIREPAD
-      (place W11 123160.000000 -69350.000000 back 180.000000 (PN EB))
-      (place W22 107920.000000 -51650.000000 back 180.000000 (PN MR))
-      (place W4 118080.000000 -51650.000000 back 180.000000 (PN GND))
-      (place W6 115539.999000 -69350.000000 back 180.000000 (PN R))
-      (place W10 120620.000000 -69350.000000 back 180.000000 (PN EA))
-      (place W20 113000.000000 -51650.000000 back 180.000000 (PN WR))
-      (place W14 110460.000000 -69350.000000 back 180.000000 (PN NTR))
-      (place W5 113000.000000 -69350.000000 back 180.000000 (PN L))
-      (place W19 115539.999000 -51650.000000 back 180.000000 (PN WT))
-      (place W13 107920.000000 -69350.000000 back 180.000000 (PN BRK))
-      (place W21 110460.000000 -51650.000000 back 180.000000 (PN MT))
-      (place W1 102840.000000 -69350.000000 back 180.000000 (PN 12V))
-      (place W2 105380.000000 -69350.000000 back 180.000000 (PN GND))
-      (place W3 118080.000000 -69350.000000 back 180.000000 (PN GND))
+    (component moto_ctl:C0402::1
+      (place C26 101250.000000 -64869.999000 front 180.000000 (PN "10nF 100V"))
+      (place C15 114450.000000 -53570.000000 front 0.000000 (PN "12pF C0G"))
+      (place C8 109920.000000 -62450.000000 front 180.000000 (PN "100nF 50V"))
+      (place C11 113250.000000 -63680.000000 front 0.000000 (PN "100nF 50V"))
+      (place C24 101250.000000 -57190.000000 front 180.000000 (PN "10nF 100V"))
+      (place C29 102335.333000 -53999.055000 front 180.000000 (PN "10nF 50V"))
+      (place C14 111320.000000 -63650.000000 front 0.000000 (PN "1uF 25V"))
+      (place C27 101250.000000 -66010.000000 front 180.000000 (PN "10nF 100V"))
+    )
+    (component "moto_ctl:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR-3"
+      (place Q1 103960.000000 -64047.500000 front -90.000000 (PN Si2325DS))
+    )
+    (component "moto_ctl:SOD-523_L1.2-W0.8-LS1.6-RD"
+      (place D3 102071.875000 -71062.812000 front 0.000000 (PN 12V))
+      (place D4 109400.000000 -51800.000000 front 0.000000 (PN 33V))
+    )
+    (component "moto_ctl:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR::1"
+      (place U6 118890.000000 -56126.000000 front -90.000000 (PN "SRV05-4"))
+      (place U3 104642.000000 -57306.000000 front 90.000000 (PN "SRV05-4"))
+    )
+    (component "moto_ctl:L0402-RD::1"
+      (place L2 109720.000000 -61200.000000 front 0.000000 (PN 2nH))
+    )
+    (component moto_ctl:C0603
+      (place C6 119080.000000 -61750.000000 front 90.000000 (PN "22uF 6.3V 0603"))
+      (place C5 118020.000000 -68150.000000 front 90.000000 (PN "22uF 6.3V 0603"))
+    )
+    (component "moto_ctl:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+      (place Q2 107860.000000 -69247.500000 front 0.000000 (PN MMBTA92))
+    )
+    (component moto_ctl:L0201
+      (place L4 109750.000000 -58250.000000 front 180.000000 (PN "2.7nH 0201"))
+      (place C18 108870.000000 -57200.000000 front 0.000000 (PN "1.5pF C0G 0201"))
+    )
+    (component "moto_ctl:SOP-4_L4.1-W3.8-P2.54-LS6.1-BL"
+      (place U5 123350.000000 -65939.999000 front 0.000000 (PN CPC1017N))
+      (place U4 123350.000000 -58460.000000 front 0.000000 (PN CPC1017N))
+    )
+    (component moto_ctl:R0805::1
+      (place R23 101144.000000 -68418.666000 front 90.000000 (PN "33k 0805"))
+    )
+    (component "moto_ctl:SOD-123FL_L2.8-W1.7-LS3.6-RD"
+      (place D2 104520.000000 -68275.000000 front -90.000000 (PN "S1MFL 1kV"))
+    )
+    (component "moto_ctl:TQFN-32_L5.0-W5.0-P0.50-TL-EP3.7"
+      (place U2 114000.000000 -60000.000000 front 0.000000 (PN "ESP32-C3FH4X"))
+    )
+    (component moto_ctl:C0805
+      (place C2 111783.333000 -69410.000000 front -90.000000 (PN "4.7uF 50V"))
+    )
+    (component "moto_ctl:IPEX-SMD_3P-L2.6-W2.6-LS3.0_RF1200001R"
+      (place J1 108600.000000 -55000.000000 front 180.000000 (PN IPEX/u.FL))
+    )
+    (component "moto_ctl:SMA_L4.4-W2.6-LS5.0-BI"
+      (place D1 109000.000000 -65800.000000 front 0.000000 (PN SMAJ90CA))
     )
     (component moto_ctl:TESTPAD
-      (place TP6 109600.000000 -64800.000000 back 180.000000 (PN USB_DP))
-      (place TP1 106400.000000 -63200.000000 back 180.000000 (PN 3V3))
-      (place TP2 108000.000000 -63200.000000 back 180.000000 (PN GND))
-      (place TP5 108000.000000 -64800.000000 back 180.000000 (PN USB_DM))
-      (place TP3 109600.000000 -63200.000000 back 180.000000 (PN EN))
-      (place TP4 106400.000000 -64800.000000 back 180.000000 (PN L_S))
+      (place TP1 106400.000000 -63700.000000 back 180.000000 (PN 3V3))
+      (place TP4 106400.000000 -65300.000000 back 180.000000 (PN L_S))
+      (place TP3 109600.000000 -63700.000000 back 180.000000 (PN EN))
+      (place TP6 109600.000000 -65300.000000 back 180.000000 (PN USB_DP))
+      (place TP5 108000.000000 -65300.000000 back 180.000000 (PN USB_DM))
+      (place TP2 108000.000000 -63700.000000 back 180.000000 (PN GND))
+    )
+    (component moto_ctl:WIREPAD
+      (place W7 101650.000000 -57190.000000 back 90.000000 (PN A1))
+      (place W16 124350.000000 -59730.000000 back 90.000000 (PN G2))
+      (place W18 124350.000000 -64810.000000 back 90.000000 (PN D2))
+      (place W9 101650.000000 -62269.999000 back 90.000000 (PN A3))
+      (place W12 101650.000000 -64810.000000 back 90.000000 (PN ES))
+      (place W17 124350.000000 -62269.999000 back 90.000000 (PN D1))
+      (place W8 101650.000000 -59730.000000 back 90.000000 (PN A2))
+      (place W15 124350.000000 -57190.000000 back 90.000000 (PN G1))
     )
     (component moto_ctl:WIREPAD::1
-      (place W18 124350.000000 -64310.000000 back 90.000000 (PN D2))
-      (place W15 124350.000000 -56690.000000 back 90.000000 (PN G1))
-      (place W9 101650.000000 -61769.999000 back 90.000000 (PN A3))
-      (place W12 101650.000000 -64310.000000 back 90.000000 (PN ES))
-      (place W17 124350.000000 -61769.999000 back 90.000000 (PN D1))
-      (place W8 101650.000000 -59230.000000 back 90.000000 (PN A2))
-      (place W16 124350.000000 -59230.000000 back 90.000000 (PN G2))
-      (place W7 101650.000000 -56690.000000 back 90.000000 (PN A1))
+      (place W3 118080.000000 -70350.000000 back 180.000000 (PN GND))
+      (place W19 115539.999000 -51650.000000 back 180.000000 (PN WT))
+      (place W1 102840.000000 -70350.000000 back 180.000000 (PN 12V))
+      (place W20 113000.000000 -51650.000000 back 180.000000 (PN WR))
+      (place W14 110460.000000 -70350.000000 back 180.000000 (PN NTR))
+      (place W5 113000.000000 -70350.000000 back 180.000000 (PN L))
+      (place W21 110460.000000 -51650.000000 back 180.000000 (PN MT))
+      (place W2 105380.000000 -70350.000000 back 180.000000 (PN GND))
+      (place W13 107920.000000 -70350.000000 back 180.000000 (PN BRK))
+      (place W11 123160.000000 -70350.000000 back 180.000000 (PN EB))
+      (place W10 120620.000000 -70350.000000 back 180.000000 (PN EA))
+      (place W4 118080.000000 -51650.000000 back 180.000000 (PN GND))
+      (place W22 107920.000000 -51650.000000 back 180.000000 (PN MR))
+      (place W6 115539.999000 -70350.000000 back 180.000000 (PN R))
     )
   )
   (library
-    (image "moto_ctl:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
-      (outline (path signal 50  -1875 1585  -1875 -1585  1875 -1585  1875 1585  -1875 1585))
-      (pin Rect[T]Pad_1070.000000x600.000000_um 1 1240 -950)
-      (pin Rect[T]Pad_1070.000000x600.000000_um 2 1240 950)
-      (pin Rect[T]Pad_1070.000000x600.000000_um 3 -1240 0)
-    )
-    (image moto_ctl:C0201
-      (outline (path signal 50  -554 275  -554 -275  554 -275  554 275  -554 275))
-      (pin Rect[T]Pad_368.000000x324.000000_um 1 -270 0)
-      (pin Rect[T]Pad_368.000000x324.000000_um 2 270 0)
-    )
-    (image moto_ctl:C0402
-      (outline (path signal 50  -770 375  -770 -375  770 -375  770 375  -770 375))
-      (pin Rect[T]Pad_500.000000x540.000000_um 1 -420 0)
-      (pin Rect[T]Pad_500.000000x540.000000_um 2 420 0)
-    )
     (image moto_ctl:R0402
       (outline (path signal 50  -813 375  -813 -375  813 -375  813 375  -813 375))
       (pin Rect[T]Pad_566.000000x540.000000_um 1 -430 0)
       (pin Rect[T]Pad_566.000000x540.000000_um 2 430 0)
-    )
-    (image moto_ctl:R0402::1
-      (outline (path signal 50  -813 375  813 375  813 -375  -813 -375  -813 375))
-      (pin Rect[T]Pad_566.000000x540.000000_um 1 -430 0)
-      (pin Rect[T]Pad_566.000000x540.000000_um 2 430 0)
-    )
-    (image moto_ctl:C0402::1
-      (outline (path signal 50  -770 375  770 375  770 -375  -770 -375  -770 375))
-      (pin Rect[T]Pad_500.000000x540.000000_um 1 -420 0)
-      (pin Rect[T]Pad_500.000000x540.000000_um 2 420 0)
     )
     (image moto_ctl:R0805
       (outline (path signal 50  -1667 788  1667 788  1667 -788  -1667 -788  -1667 788))
       (pin Rect[T]Pad_1133.000000x1377.000000_um 1 -1000 0)
       (pin Rect[T]Pad_1133.000000x1377.000000_um 2 1000 0)
     )
+    (image moto_ctl:C0402
+      (outline (path signal 50  -770 375  -770 -375  770 -375  770 375  -770 375))
+      (pin Rect[T]Pad_500.000000x540.000000_um 1 -420 0)
+      (pin Rect[T]Pad_500.000000x540.000000_um 2 420 0)
+    )
+    (image moto_ctl:R0402::1
+      (outline (path signal 50  -813 375  813 375  813 -375  -813 -375  -813 375))
+      (pin Rect[T]Pad_566.000000x540.000000_um 1 -430 0)
+      (pin Rect[T]Pad_566.000000x540.000000_um 2 430 0)
+    )
     (image "moto_ctl:SOD-123FL_L2.8-W1.8-LS3.7-RD-1"
       (outline (path signal 50  -2215 1025  2215 1025  2215 -1025  -2215 -1025  -2215 1025))
       (pin Rect[T]Pad_930.000000x1200.000000_um (rotate 180) 1 -1650 0)
       (pin Rect[T]Pad_930.000000x1200.000000_um (rotate 180) 2 1650 0)
     )
+    (image "moto_ctl:CRYSTAL-SMD_4P-L2.0-W1.6-BL"
+      (outline (path signal 50  -1250 1050  1250 1050  1250 -1050  -1250 -1050  -1250 1050))
+      (pin Rect[T]Pad_900.000000x800.000000_um 1 -700 -550)
+      (pin Rect[T]Pad_900.000000x800.000000_um 2 700 -550)
+      (pin Rect[T]Pad_900.000000x800.000000_um 3 700 550)
+      (pin Rect[T]Pad_900.000000x800.000000_um 4 -700 550)
+    )
+    (image "moto_ctl:L0402-RD"
+      (outline (path signal 50  -1045 375  -1045 -375  1045 -375  1045 375  -1045 375))
+      (pin Rect[T]Pad_790.000000x540.000000_um 1 -550 0)
+      (pin Rect[T]Pad_790.000000x540.000000_um 2 550 0)
+    )
     (image "moto_ctl:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
+      (outline (path signal 50  -2000 1575  2000 1575  2000 -1575  -2000 -1575  -2000 1575))
+      (pin Rect[T]Pad_1100.000000x600.000000_um 1 1350 -950)
+      (pin Rect[T]Pad_1100.000000x600.000000_um 2 1350 0)
+      (pin Rect[T]Pad_1100.000000x600.000000_um 3 1350 950)
+      (pin Rect[T]Pad_1100.000000x600.000000_um 4 -1350 950)
+      (pin Rect[T]Pad_1100.000000x600.000000_um 5 -1350 0)
+      (pin Rect[T]Pad_1100.000000x600.000000_um 6 -1350 -950)
+    )
+    (image moto_ctl:C0201
+      (outline (path signal 50  -554 275  -554 -275  554 -275  554 275  -554 275))
+      (pin Rect[T]Pad_368.000000x324.000000_um 1 -270 0)
+      (pin Rect[T]Pad_368.000000x324.000000_um 2 270 0)
+    )
+    (image moto_ctl:L1008
+      (outline (path signal 50  -2087 1180  2087 1180  2087 -1180  -2087 -1180  -2087 1180))
+      (pin Rect[T]Pad_1635.000000x2160.000000_um 1 -1170 0)
+      (pin Rect[T]Pad_1635.000000x2160.000000_um 2 1170 0)
+    )
+    (image moto_ctl:C0402::1
+      (outline (path signal 50  -770 375  770 375  770 -375  -770 -375  -770 375))
+      (pin Rect[T]Pad_500.000000x540.000000_um 1 -420 0)
+      (pin Rect[T]Pad_500.000000x540.000000_um 2 420 0)
+    )
+    (image "moto_ctl:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR-3"
+      (outline (path signal 50  -1725 1575  -1725 -1575  1725 -1575  1725 1575  -1725 1575))
+      (pin Rect[T]Pad_1250.000000x700.000000_um 1 1000 -950)
+      (pin Rect[T]Pad_1250.000000x700.000000_um 2 1000 950)
+      (pin Rect[T]Pad_1250.000000x700.000000_um 3 -1000 0)
+    )
+    (image "moto_ctl:SOD-523_L1.2-W0.8-LS1.6-RD"
+      (outline (path signal 50  -1050 525  1050 525  1050 -525  -1050 -525  -1050 525))
+      (pin Rect[T]Pad_600.000000x360.000000_um 1 -650 0)
+      (pin Rect[T]Pad_600.000000x360.000000_um 2 650 0)
+    )
+    (image "moto_ctl:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR::1"
       (outline (path signal 50  -2000 1575  -2000 -1575  2000 -1575  2000 1575  -2000 1575))
       (pin Rect[T]Pad_1100.000000x600.000000_um 1 1350 -950)
       (pin Rect[T]Pad_1100.000000x600.000000_um 2 1350 0)
@@ -273,26 +302,43 @@
       (pin Rect[T]Pad_1100.000000x600.000000_um 5 -1350 0)
       (pin Rect[T]Pad_1100.000000x600.000000_um 6 -1350 -950)
     )
+    (image "moto_ctl:L0402-RD::1"
+      (outline (path signal 50  -1045 375  1045 375  1045 -375  -1045 -375  -1045 375))
+      (pin Rect[T]Pad_790.000000x540.000000_um 1 -550 0)
+      (pin Rect[T]Pad_790.000000x540.000000_um 2 550 0)
+    )
+    (image moto_ctl:C0603
+      (outline (path signal 50  -1200 550  -1200 -550  1200 -550  1200 550  -1200 550))
+      (pin Rect[T]Pad_800.000000x900.000000_um 1 -700 0)
+      (pin Rect[T]Pad_800.000000x900.000000_um 2 700 0)
+    )
+    (image "moto_ctl:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+      (outline (path signal 50  -1875 1585  1875 1585  1875 -1585  -1875 -1585  -1875 1585))
+      (pin Rect[T]Pad_1070.000000x600.000000_um 1 1240 -950)
+      (pin Rect[T]Pad_1070.000000x600.000000_um 2 1240 950)
+      (pin Rect[T]Pad_1070.000000x600.000000_um 3 -1240 0)
+    )
+    (image moto_ctl:L0201
+      (outline (path signal 50  -554 275  554 275  554 -275  -554 -275  -554 275))
+      (pin Rect[T]Pad_368.000000x324.000000_um 1 -270 0)
+      (pin Rect[T]Pad_368.000000x324.000000_um 2 270 0)
+    )
+    (image "moto_ctl:SOP-4_L4.1-W3.8-P2.54-LS6.1-BL"
+      (outline (path signal 50  -2165 3500  2165 3500  2165 -3500  -2165 -3500  -2165 3500))
+      (pin Rect[T]Pad_800.000000x1300.000000_um 1 -1270 -2750)
+      (pin Rect[T]Pad_800.000000x1300.000000_um 2 1270 -2750)
+      (pin Rect[T]Pad_800.000000x1300.000000_um 3 1270 2750)
+      (pin Rect[T]Pad_800.000000x1300.000000_um 4 -1270 2750)
+    )
     (image moto_ctl:R0805::1
       (outline (path signal 50  -1667 788  -1667 -788  1667 -788  1667 788  -1667 788))
       (pin Rect[T]Pad_1133.000000x1377.000000_um 1 -1000 0)
       (pin Rect[T]Pad_1133.000000x1377.000000_um 2 1000 0)
     )
-    (image moto_ctl:C0805
-      (outline (path signal 50  -1805 775  1805 775  1805 -775  -1805 -775  -1805 775))
-      (pin Rect[T]Pad_1410.000000x1350.000000_um 1 -1000 0)
-      (pin Rect[T]Pad_1410.000000x1350.000000_um 2 1000 0)
-    )
-    (image "moto_ctl:L0402-RD"
-      (outline (path signal 50  -1045 375  1045 375  1045 -375  -1045 -375  -1045 375))
-      (pin Rect[T]Pad_790.000000x540.000000_um 1 -550 0)
-      (pin Rect[T]Pad_790.000000x540.000000_um 2 550 0)
-    )
-    (image "moto_ctl:IPEX-SMD_3P-L2.6-W2.6-LS3.0_RF1200001R"
-      (outline (path signal 50  -1925 1385  1925 1385  1925 -2185  -1925 -2185  -1925 1385))
-      (pin Rect[T]Pad_1000.000000x1050.000000_um (rotate 180) 1 0 760)
-      (pin Rect[T]Pad_2200.000000x1050.000000_um (rotate 270) 2 -1300 -760)
-      (pin Rect[T]Pad_2200.000000x1050.000000_um (rotate 270) 3 1300 -760)
+    (image "moto_ctl:SOD-123FL_L2.8-W1.7-LS3.6-RD"
+      (outline (path signal 50  -2145 975  -2145 -975  2145 -975  2145 975  -2145 975))
+      (pin Rect[T]Pad_930.000000x960.000000_um (rotate 180) 1 -1580 0)
+      (pin Rect[T]Pad_930.000000x960.000000_um (rotate 180) 2 1580 0)
     )
     (image "moto_ctl:TQFN-32_L5.0-W5.0-P0.50-TL-EP3.7"
       (outline (path signal 50  -2905 2905  2905 2905  2905 -2905  -2905 -2905  -2905 2905))
@@ -330,85 +376,32 @@
       (pin Rect[T]Pad_280.000000x650.000000_um 32 -1750 2480)
       (pin Rect[T]Pad_3700.000000x3700.000000_um 33 0 0)
     )
-    (image moto_ctl:C0201::1
-      (outline (path signal 50  -554 275  554 275  554 -275  -554 -275  -554 275))
-      (pin Rect[T]Pad_368.000000x324.000000_um 1 -270 0)
-      (pin Rect[T]Pad_368.000000x324.000000_um 2 270 0)
+    (image moto_ctl:C0805
+      (outline (path signal 50  -1805 775  -1805 -775  1805 -775  1805 775  -1805 775))
+      (pin Rect[T]Pad_1410.000000x1350.000000_um 1 -1000 0)
+      (pin Rect[T]Pad_1410.000000x1350.000000_um 2 1000 0)
     )
-    (image "moto_ctl:SOD-123FL_L2.8-W1.7-LS3.6-RD"
-      (outline (path signal 50  -2145 975  2145 975  2145 -975  -2145 -975  -2145 975))
-      (pin Rect[T]Pad_930.000000x960.000000_um (rotate 180) 1 -1580 0)
-      (pin Rect[T]Pad_930.000000x960.000000_um (rotate 180) 2 1580 0)
-    )
-    (image "moto_ctl:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR::1"
-      (outline (path signal 50  -2000 1575  2000 1575  2000 -1575  -2000 -1575  -2000 1575))
-      (pin Rect[T]Pad_1100.000000x600.000000_um 1 1350 -950)
-      (pin Rect[T]Pad_1100.000000x600.000000_um 2 1350 0)
-      (pin Rect[T]Pad_1100.000000x600.000000_um 3 1350 950)
-      (pin Rect[T]Pad_1100.000000x600.000000_um 4 -1350 950)
-      (pin Rect[T]Pad_1100.000000x600.000000_um 5 -1350 0)
-      (pin Rect[T]Pad_1100.000000x600.000000_um 6 -1350 -950)
-    )
-    (image moto_ctl:C0603
-      (outline (path signal 50  -1200 550  -1200 -550  1200 -550  1200 550  -1200 550))
-      (pin Rect[T]Pad_800.000000x900.000000_um 1 -700 0)
-      (pin Rect[T]Pad_800.000000x900.000000_um 2 700 0)
-    )
-    (image "moto_ctl:SOD-523_L1.2-W0.8-LS1.6-RD"
-      (outline (path signal 50  -1050 525  -1050 -525  1050 -525  1050 525  -1050 525))
-      (pin Rect[T]Pad_600.000000x360.000000_um 1 -650 0)
-      (pin Rect[T]Pad_600.000000x360.000000_um 2 650 0)
-    )
-    (image "moto_ctl:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR-3"
-      (outline (path signal 50  -1725 1575  -1725 -1575  1725 -1575  1725 1575  -1725 1575))
-      (pin Rect[T]Pad_1250.000000x700.000000_um 1 1000 -950)
-      (pin Rect[T]Pad_1250.000000x700.000000_um 2 1000 950)
-      (pin Rect[T]Pad_1250.000000x700.000000_um 3 -1000 0)
+    (image "moto_ctl:IPEX-SMD_3P-L2.6-W2.6-LS3.0_RF1200001R"
+      (outline (path signal 50  -1925 1385  1925 1385  1925 -2185  -1925 -2185  -1925 1385))
+      (pin Rect[T]Pad_1000.000000x1050.000000_um (rotate 180) 1 0 760)
+      (pin Rect[T]Pad_2200.000000x1050.000000_um (rotate 270) 2 -1300 -760)
+      (pin Rect[T]Pad_2200.000000x1050.000000_um (rotate 270) 3 1300 -760)
     )
     (image "moto_ctl:SMA_L4.4-W2.6-LS5.0-BI"
       (outline (path signal 50  -3100 1435  3100 1435  3100 -1435  -3100 -1435  -3100 1435))
       (pin Rect[T]Pad_2000.000000x1800.000000_um 1 -2000 0)
       (pin Rect[T]Pad_2000.000000x1800.000000_um 2 2000 0)
     )
-    (image "moto_ctl:L0402-RD::1"
-      (outline (path signal 50  -1045 375  -1045 -375  1045 -375  1045 375  -1045 375))
-      (pin Rect[T]Pad_790.000000x540.000000_um 1 -550 0)
-      (pin Rect[T]Pad_790.000000x540.000000_um 2 550 0)
-    )
-    (image "moto_ctl:SOP-4_L4.1-W3.8-P2.54-LS6.1-BL"
-      (outline (path signal 50  -2165 3500  2165 3500  2165 -3500  -2165 -3500  -2165 3500))
-      (pin Rect[T]Pad_800.000000x1300.000000_um 1 -1270 -2750)
-      (pin Rect[T]Pad_800.000000x1300.000000_um 2 1270 -2750)
-      (pin Rect[T]Pad_800.000000x1300.000000_um 3 1270 2750)
-      (pin Rect[T]Pad_800.000000x1300.000000_um 4 -1270 2750)
-    )
-    (image "moto_ctl:CRYSTAL-SMD_4P-L2.0-W1.6-BL"
-      (outline (path signal 50  -1250 1050  1250 1050  1250 -1050  -1250 -1050  -1250 1050))
-      (pin Rect[T]Pad_900.000000x800.000000_um 1 -700 -550)
-      (pin Rect[T]Pad_900.000000x800.000000_um 2 700 -550)
-      (pin Rect[T]Pad_900.000000x800.000000_um 3 700 550)
-      (pin Rect[T]Pad_900.000000x800.000000_um 4 -700 550)
-    )
-    (image "moto_ctl:SOD-523_L1.2-W0.8-LS1.6-RD::1"
-      (outline (path signal 50  -1050 525  1050 525  1050 -525  -1050 -525  -1050 525))
-      (pin Rect[T]Pad_600.000000x360.000000_um 1 -650 0)
-      (pin Rect[T]Pad_600.000000x360.000000_um 2 650 0)
-    )
-    (image moto_ctl:L1008
-      (outline (path signal 50  -2087 1180  2087 1180  2087 -1180  -2087 -1180  -2087 1180))
-      (pin Rect[T]Pad_1635.000000x2160.000000_um 1 -1170 0)
-      (pin Rect[T]Pad_1635.000000x2160.000000_um 2 1170 0)
-    )
-    (image moto_ctl:WIREPAD
-      (outline (path signal 50  -900 1400  900 1400  900 -1400  -900 -1400  -900 1400))
-      (pin RoundRect[T]Pad_1600.000000x2600.000000_401.522000_um_0.000000_0 1 0 0)
-    )
     (image moto_ctl:TESTPAD
       (outline (path signal 50  -600 600  600 600  600 -600  -600 -600  -600 600))
       (pin Round[T]Pad_1000.000000_um 1 0 0)
     )
-    (image moto_ctl:WIREPAD::1
+    (image moto_ctl:WIREPAD
       (outline (path signal 50  -900 1400  -900 -1400  900 -1400  900 1400  -900 1400))
+      (pin RoundRect[T]Pad_1600.000000x2600.000000_401.522000_um_0.000000_0 1 0 0)
+    )
+    (image moto_ctl:WIREPAD::1
+      (outline (path signal 50  -900 1400  900 1400  900 -1400  -900 -1400  -900 1400))
       (pin RoundRect[T]Pad_1600.000000x2600.000000_401.522000_um_0.000000_0 1 0 0)
     )
     (padstack Round[T]Pad_1000.000000_um
@@ -520,93 +513,86 @@
       (shape (circle B.Cu 450))
       (attach off)
     )
-    (padstack "Via[0-3]_600:300_um"
-      (shape (circle F.Cu 600))
-      (shape (circle In1.Cu 600))
-      (shape (circle In2.Cu 600))
-      (shape (circle B.Cu 600))
-      (attach off)
-    )
   )
   (network
-    (net /VBAT
-      (pins C1-1 D2-2 D1-1 W1-1)
+    (net /VREV
+      (pins Q1-2 D3-1 C1-1 Q2-2 D2-1 D1-1 R2-1)
     )
     (net GND
-      (pins C17-2 C26-2 C21-2 C29-2 D5-2 U6-2 C2-2 J1-2 J1-3 C1-2 C16-2 C25-2 U2-33
-        C9-2 C18-2 U1-2 C28-2 C20-2 C5-2 U3-2 C23-2 D4-2 C30-2 D1-2 C6-2 C27-2 R26-2
-        C3-2 C22-2 U4-2 Y1-2 Y1-4 C14-2 R24-2 C13-2 R5-2 C7-2 C11-2 C10-2 C8-2 C15-2
-        C24-2 R1-2 C12-2 U5-2 W4-1 TP2-1 W2-1 W3-1)
+      (pins R26-2 C22-2 R1-2 D5-2 Y1-2 Y1-4 U1-2 C17-2 C10-2 R24-2 C20-2 C23-2 C30-2
+        C21-2 C7-2 C3-2 C26-2 C1-2 U6-2 C15-2 C8-2 C6-2 C11-2 D4-2 C16-2 C24-2 R5-2
+        C18-2 U5-2 U4-2 U2-33 C5-2 C29-2 U3-2 C9-2 C14-2 C2-2 C28-2 C13-2 J1-2 J1-3
+        C27-2 D1-2 C25-2 C12-2 W3-1 W2-1 W4-1 TP2-1)
     )
-    (net /VREV
-      (pins Q2-2 R2-1 D2-1 Q1-2 D3-1)
+    (net /VBAT
+      (pins D2-2 W1-1)
     )
     (net /Q1_G
-      (pins Q2-3 Q1-1 D3-2 R1-1)
+      (pins R1-1 Q1-1 D3-2 Q2-3)
     )
     (net /VPROT
       (pins D5-1 FB1-1 Q1-3)
     )
     (net /TRIP_B
-      (pins Q2-1 R3-1 R2-2)
+      (pins R3-1 Q2-1 R2-2)
     )
     (net /TRIP_Z
       (pins R3-2 D4-1)
     )
     (net /VBUCK
-      (pins C2-1 FB1-2 U1-4 U1-5 C3-1)
+      (pins U1-4 U1-5 C3-1 FB1-2 C2-1)
     )
     (net /BOOT
       (pins U1-1 C4-1)
     )
     (net /FB
-      (pins U1-3 R4-2 R5-1)
+      (pins R4-2 U1-3 R5-1)
     )
     (net /SW
-      (pins U1-6 C4-2 L1-1)
+      (pins U1-6 L1-1 C4-2)
     )
     (net 3V3
-      (pins R14-1 U6-5 R10-1 R16-1 U2-11 U2-17 U2-31 U2-32 C9-1 R4-1 C5-1 R6-1 U3-5
-        R12-1 R33-1 C6-1 R22-1 L2-1 C11-1 C10-1 L1-2 C12-1 TP1-1)
+      (pins R4-1 L1-2 C10-1 R6-1 R10-1 R14-1 R22-1 R33-1 R16-1 U6-5 L2-1 C6-1 C11-1
+        R12-1 U2-11 U2-17 U2-31 U2-32 C5-1 U3-5 C9-1 C12-1 TP1-1)
     )
     (net /LNA_IN
-      (pins C17-1 U2-1 L4-1)
+      (pins C17-1 L4-1 U2-1)
     )
     (net /VDD3P3
-      (pins U2-2 U2-3 L2-2 C7-1 C8-1)
+      (pins C7-1 C8-1 L2-2 U2-2 U2-3)
     )
     (net /BRAKE_S
-      (pins C29-1 U2-4 U3-1 R24-1 R23-2)
+      (pins R24-1 R23-2 U2-4 C29-1 U3-1)
     )
     (net /NEUT_S
-      (pins R25-2 U2-5 U3-3 C30-1 R26-1)
+      (pins R26-1 R25-2 C30-1 U2-5 U3-3)
     )
     (net /AUX_S
-      (pins R20-2 U2-6 C28-1 R21-2 R19-2 R18-2 R22-2)
+      (pins R18-2 R22-2 U2-6 C28-1 R20-2 R21-2 R19-2)
     )
     (net /EN
-      (pins U2-7 R6-2 C14-1 TP3-1)
+      (pins R6-2 U2-7 C14-1 TP3-1)
     )
     (net /R_S
-      (pins U2-8 R13-2 U3-6)
+      (pins R13-2 U2-8 U3-6)
     )
     (net /GAR_LED
-      (pins U2-9 R27-1)
+      (pins R27-1 U2-9)
     )
     (net /DASH_LED
-      (pins U2-10 R28-1)
+      (pins R28-1 U2-10)
     )
     (net /WTX_S
-      (pins U6-1 R29-1 U2-12)
+      (pins R29-1 U6-1 U2-12)
     )
     (net /WRX_S
-      (pins U6-3 R30-1 U2-13)
+      (pins R30-1 U6-3 U2-13)
     )
     (net /MTX_S
-      (pins U6-4 R31-1 U2-14 R33-2)
+      (pins R33-2 U6-4 U2-14 R31-1)
     )
     (net /L_S
-      (pins R11-2 U2-15 U3-4 TP4-1)
+      (pins U2-15 U3-4 R11-2 TP4-1)
     )
     (net /MRX_S
       (pins U6-6 U2-16 R32-1)
@@ -633,25 +619,25 @@
       (pins U2-24)
     )
     (net /USB_DM_S
-      (pins U2-25 R7-1)
+      (pins R7-1 U2-25)
     )
     (net /USB_DP_S
-      (pins U2-26 R8-1)
+      (pins R8-1 U2-26)
     )
     (net /ENCB_S
-      (pins U2-27 R17-2)
+      (pins R17-2 U2-27)
     )
     (net /ENCA_S
       (pins R15-2 U2-28)
     )
     (net /XTAL_N
-      (pins C16-1 U2-29 Y1-3)
+      (pins Y1-3 C16-1 U2-29)
     )
     (net /XTAL_P
-      (pins U2-30 L3-1)
+      (pins L3-1 U2-30)
     )
     (net /XTAL_PL
-      (pins L3-2 Y1-1 C15-1)
+      (pins Y1-1 L3-2 C15-1)
     )
     (net /USB_DM
       (pins R7-2 TP5-1)
@@ -660,19 +646,19 @@
       (pins R8-2 TP6-1)
     )
     (net /RF_ANT
-      (pins J1-1 C18-1 L4-2)
+      (pins L4-2 C18-1 J1-1)
     )
     (net /L_IN
-      (pins R11-1 R10-2 C20-1 W5-1)
+      (pins C20-1 R10-2 R11-1 W5-1)
     )
     (net /R_IN
-      (pins C21-1 R13-1 R12-2 W6-1)
+      (pins R13-1 C21-1 R12-2 W6-1)
     )
     (net /ENCA_IN
-      (pins R14-2 R15-1 C22-1 W10-1)
+      (pins C22-1 R15-1 R14-2 W10-1)
     )
     (net /ENCB_IN
-      (pins R16-2 R17-1 C23-1 W11-1)
+      (pins R17-1 C23-1 R16-2 W11-1)
     )
     (net /AUX1_IN
       (pins R18-1 C24-1 W7-1)
@@ -693,7 +679,7 @@
       (pins R25-1 W14-1)
     )
     (net /GAR_LED_A
-      (pins U4-1 R27-2)
+      (pins R27-2 U4-1)
     )
     (net /GAR_A
       (pins U4-3 W15-1)
@@ -749,7 +735,7 @@
     )
     (class HV /VBAT /VBUCK /VPROT /VREV
       (circuit
-        (use_via "Via[0-3]_600:300_um")
+        (use_via "Via[0-3]_450:200_um")
       )
       (rule
         (width 400)
@@ -776,23 +762,24 @@
     )
   )
   (wiring
-    (wire (path F.Cu 250  109140 -56700  109590 -56700)(net GND)(type fix))
-    (wire (path F.Cu 250  110700 -57210  110700 -56760)(net GND)(type fix))
-    (wire (path F.Cu 330  110700 -57750  111120 -57750)(net /LNA_IN)(type fix))
-    (wire (path F.Cu 250  111120 -57750  111520 -57750)(net /LNA_IN)(type fix))
-    (wire (path F.Cu 330  110020 -57750  110700 -57750)(net /LNA_IN)(type fix))
-    (wire (path F.Cu 330  108600 -57400  108950 -57750  109480 -57750)(net /RF_ANT)(type fix))
-    (wire (path F.Cu 330  108600 -55260  108600 -56700  108600 -57400)(net /RF_ANT)(type fix))
-    (via "Via[0-3]_450:200_um"  107300 -53490 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  114900 -60400 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  109900 -53490 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  110700 -56760 (net GND)(type fix))
+    (wire (path F.Cu 250  109140 -57200  109590 -57200)(net GND)(type fix))
+    (wire (path F.Cu 250  110700 -57710  110700 -57260)(net GND)(type fix))
+    (wire (path F.Cu 330  110020 -58250  110700 -58250  111120 -58250)(net /LNA_IN)(type fix))
+    (wire (path F.Cu 250  111120 -58250  111520 -58250)(net /LNA_IN)(type fix))
+    (wire (path F.Cu 330  108600 -55760  108600 -57200)(net /RF_ANT)(type fix))
+    (wire (path F.Cu 330  108950 -58250  109480 -58250)(net /RF_ANT)(type fix))
+    (wire (path F.Cu 330  108600 -57900  108950 -58250)(net /RF_ANT)(type fix))
+    (wire (path F.Cu 330  108600 -57200  108600 -57900)(net /RF_ANT)(type fix))
+    (via "Via[0-3]_450:200_um"  109590 -57200 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  114900 -59100 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  114900 -60900 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  113100 -59100 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  113100 -60900 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  109900 -54490 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  107300 -54490 (net GND)(type fix))
     (via "Via[0-3]_450:200_um"  107300 -53990 (net GND)(type fix))
     (via "Via[0-3]_450:200_um"  109900 -53990 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  113100 -60400 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  114000 -59500 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  109590 -56700 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  113100 -58600 (net GND)(type fix))
-    (via "Via[0-3]_450:200_um"  114900 -58600 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  110700 -57260 (net GND)(type fix))
+    (via "Via[0-3]_450:200_um"  114000 -60000 (net GND)(type fix))
   )
 )

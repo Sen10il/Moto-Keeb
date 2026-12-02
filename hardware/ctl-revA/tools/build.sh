@@ -36,4 +36,6 @@ kicad-cli pcb export step --board-only --include-pads --include-silkscreen --inc
  $PY $SP route/bare_board.step docs/pcb_3d_bare_top.png >/dev/null 2>&1
  $PY $SP route/bare_board.step docs/pcb_3d_bare_bottom.png -35 38 --bottom >/dev/null 2>&1)
 kicad-cli sch export pdf -o docs/schematic.pdf $P.kicad_sch >/dev/null
+python3 tools/assembly_drawing.py $P.kicad_pcb docs/assembly_top.pdf 2>&1 | grep -v "memory leak"
+~/eda/venv/bin/python -I tools/raster.py docs/assembly_top.pdf docs/assembly_top.png 500 99 49 28 24
 echo "fab/ and docs/ written"
