@@ -40,8 +40,8 @@ Both boards are potted motorcycle electronics. The hardening target is the WLED-
 | K6 | moto-keeb | Output capacitors after DC bias | **OK** |
 | W1 | moto-4L | Input TVS SMDJ24CA breaks down at 26.7 V, *below* a suppressed load dump (35 V), so it would try to absorb the dump energy (tens of joules) and fail | **FIXED**: SMDJ33CA (Vbr ≥ 36.7 V, clamp 53.3 V, same footprint) |
 | W2 | moto-4L | Unsuppressed load dump (87 V, 400 ms) | **NOTE**: needs the bike's regulator/rectifier to suppress it. What it would take otherwise is in §3.1 |
-| W3 | moto-4L | 12 V strip buck: output capacitors lose about 60 % at 12 V. Still stable (crossover about 16 kHz, phase margin about 80°), but a full 3.5 A load step gives about ±1 V | **ACTION** (optional): compensation retune values in §3.3 |
-| W4 | moto-4L | NCV8402 outputs are driven from a 3.3 V GPIO. Vgs(th) is up to 2.2 V (about 2.6 V at −40 °C), and Rds(on) is only specified at 5 V and 10 V | **ACTION**: drive the gates from 5 V, or derate to about 0.5 A |
+| W3 | moto-4L | 12 V strip buck: output capacitors lose about 60 % at 12 V. Still stable (crossover about 16 kHz, phase margin about 80°), but a full 3.5 A load step gives about ±1 V | **FIXED** (Scotty approved): compensation retuned, R6 24k / C9 4.7 nF / C10 39 pF (§3.3) |
+| W4 | moto-4L | NCV8402 outputs are driven from a 3.3 V GPIO. Vgs(th) is up to 2.2 V (about 2.6 V at −40 °C), and Rds(on) is only specified at 5 V and 10 V | **FIXED** (Scotty approved): 5 V gate drive through 74AHCT1G125 (U9/U10) |
 | W5 | moto-4L | "±40 V tolerant" inputs are really ±24 V continuous (SZNUP2105L), with ±40 V transients only | **FIXED** (documentation) |
 | W6 | moto-4L | Strip rail below about 13 V input: the buck is in dropout, so the strips get about Vin − 1 V | **NOTE** (accepted: strips just dim a little) |
 
@@ -129,7 +129,7 @@ How it works: D2 (1 kV) blocks reverse battery. Q1 (P-FET, 150 V) passes VREV to
 | **Output capacitance after DC bias** | 4 × 22 µF 25 V X5R 1206 at 12 V: expect about −60 % → **about 36 µF** (88 µF nominal) | C12891 | checked below |
 | Loop | fco = R6·gm_ea·Vref·gm_ps / (2π·Cout·Vout) = 13k × 350 µA/V × 0.8 × 12 A/V / (2π × Cout × 12). Nominal 88 µF → 6.6 kHz; derated 36 µF → **16 kHz** (< fSW/10 = 40 kHz). Zero 1/(2π·13k·10nF) = 1.22 kHz ≈ load pole 1/(2π·3.43 Ω·36 µF) = 1.29 kHz. High-frequency pole 180 kHz. Phase margin ≈ 80°. **Stable** | §7.3.15 small-signal model (gm_ea 350 µA/V, gm_ps 12 A/V) | OK |
 | Ripple | 0.53 A / (8 × 400 kHz × 36 µF) ≈ 5 mV | | OK |
-| Load-step transient | ΔV ≈ ΔI / (2π·fco·Cout) = 3.5 / (2π × 16 k × 36 µ) ≈ **0.96 V**. A full-white-to-off step overshoots to about 13.0 V, under WS2815's 13.5 V abs max but with little margin. (Adding capacitors alone doesn't help: fco scales as 1/Cout.) **Retune:** R6 13k → **24k**, C9 10 nF → **4.7 nF**, C10 68 pF → **39 pF** gives fco ≈ 30 kHz and ΔV ≈ 0.5 V. Bench-verify with a load step before ordering | | ACTION (W3, optional) |
+| Load-step transient | ΔV ≈ ΔI / (2π·fco·Cout) = 3.5 / (2π × 16 k × 36 µ) ≈ **0.96 V**. A full-white-to-off step overshoots to about 13.0 V, under WS2815's 13.5 V abs max but with little margin. (Adding capacitors alone doesn't help: fco scales as 1/Cout.) **Retune:** R6 13k → **24k**, C9 10 nF → **4.7 nF**, C10 68 pF → **39 pF** gives fco ≈ 30 kHz and ΔV ≈ 0.5 V. **Applied.** Check: fco = 24k × 350 µA/V × 0.8 × 12 / (2π × 36 µF × 12) = **29.7 kHz** (< 40 kHz); zero 1.41 kHz ≈ load pole 1.29 kHz; high-frequency pole 170 kHz. Loop phase at fco: −90 + 87.3 − 9.9 − 87.5 − 13.5 (current-mode double pole at fSW/2) = −113.6°, so **phase margin ≈ 66°**. With nominal (not derated) Cout, fco ≈ 12 kHz. Still bench-verify with a load step on the first board | | **FIXED** (W3) |
 | Strip TVS / PTCs | SMBJ15A (Vbr 16.7 V) only protects against a buck failure; 2 A PTCs (16 V) per output | | OK |
 | Strip enable | EN pull-down 100k against the internal 1.2 µA pull-up gives 0.12 V < 1.2 V (off by default); GPIO23 through 1.33k turns it on | TPS54360B EN spec | OK |
 
@@ -142,7 +142,7 @@ How it works: D2 (1 kV) blocks reverse battery. Q1 (P-FET, 150 V) passes VREV to
 | DATA shorted to 12 V | 470R 1206: (12 − 5.3)² / 470 = 95 mW < 250 mW. About 14 mA per line back-feeds the 5 V rail via BAT54S, so the 5 V rail needs ≥ 30 mA of load to stay put (AHCT abs max 7 V) | | OK / NOTE |
 | Inputs IN1–3 | Threshold ≈ 0.65 V × (22k + 47k) / 47k ≈ 1.0–1.1 V. Base current at 40 V = 1.8 mA. **SZNUP2105L VRWM 24 V, Vbr 26.2–32 V**, so ±24 V continuous and ±40 V transients only | [SZNUP2105L, C233494](https://www.lcsc.com/product-detail/C233494.html) | **FIXED** docs (W5) |
 | AIN / VBAT_SNS / V12_SNS | 0–15.5 V × 0.213 → 3.3 V. Note: the ESP32 ADC is accurate only to about 2.45–3.1 V at 11 dB, so the top of AIN's range is compressed. VBAT ×0.153, V12 ×0.18, BAT54S-clamped | ESP32 datasheet | OK / NOTE |
-| **Outputs (NCV8402)** | Gate driven from 3.3 V through 1k/100k → 3.27 V. Vgs(th) 1.3–**2.2 V** (+4 to +6 mV/°C below 25 °C → about 2.6 V at −40 °C). RDS(on) only specified at 5 V and 10 V (165 mΩ typ at 10 V). A cold worst-case part at 1 A may sit in its linear region and cycle its thermal shutdown. **Fix:** drive the inputs from 5 V (a spare 74AHCT1G125 or an NPN/PNP level shift), or rate the outputs at ≈ 0.5 A | [NCV8402, C109030](https://www.lcsc.com/product-detail/C109030.html) | **ACTION** (W4) |
+| **Outputs (NCV8402)** | Gate driven from 3.3 V through 1k/100k → 3.27 V. Vgs(th) 1.3–**2.2 V** (+4 to +6 mV/°C below 25 °C → about 2.6 V at −40 °C). RDS(on) only specified at 5 V and 10 V (165 mΩ typ at 10 V). A cold worst-case part at 1 A may sit in its linear region and cycle its thermal shutdown. **Applied:** each GPIO now drives a 74AHCT1G125 at 5 V (VIH 2.0 V). Output → 1k → NCV8402 input, with the 100k pull-down kept. A 10k pull-down on the GPIO side keeps both outputs off during ESP32 boot. Gate drive is now 5 V, where RDS(on) is specified | [NCV8402, C109030](https://www.lcsc.com/product-detail/C109030.html); [74AHCT1G125, C52140417](https://www.lcsc.com/product-detail/C52140417.html) | **FIXED** (W4) |
 | Comms | 2.2k + BAT54S + SZNUP2105L: a 14.4 V short gives about 5 mA | | OK |
 
 ---
@@ -162,6 +162,18 @@ How it works: D2 (1 kV) blocks reverse battery. Q1 (P-FET, 150 V) passes VREV to
    - Check for chatter at the threshold; there's no designed hysteresis, only source impedance.
 2. **moto-keeb cold crank:** sweep 12 → 5 V and note where the 3.3 V rail drops (K5).
 3. **moto-keeb RF:** tune C17/L4/C18 for S11 at the chip, or at least check RSSI with the potted enclosure's antenna.
-4. **moto-4L strip load step:** 0 ↔ 3.5 A step on V12. Check the overshoot stays below 13.3 V, then decide on the W3 retune.
-5. **moto-4L outputs:** run 1 A per output at the lowest temperature you can reach, and measure VDS (W4).
+4. **moto-4L strip load step:** 0 ↔ 3.5 A step on V12. With the retune, expect about ±0.5 V; confirm the overshoot stays below 13.3 V and the ringing is well damped.
+5. **moto-4L outputs:** run 1 A per output (now with 5 V gate drive), and confirm VDS ≈ 0.2 V and no thermal cycling.
 6. **Both boards, after potting:** thermal soak at maximum load (the PhotoMOS and IPEX are rated 85 °C).
+
+## 6. Follow-up (applied 2026-12-02, after Scotty approved W3 and W4)
+
+- **moto-4L W4:** U9/U10 74AHCT1G125 at 5 V now drive the NCV8402 inputs; 10k pull-downs on the GPIO side.
+- **moto-4L W3:** R6 24k / C9 4.7 nF / C10 39 pF.
+- **Layout found during the rebuild:** the first re-route ran SBUCK_COMP across the switch-node copper,
+  splitting it and coupling noise into the error amplifier. The feedback/compensation parts are now pinned
+  beside U2's FB/COMP pins. Result:
+  - nothing from FB/COMP/CZ within 0.5 mm of SBUCK_SW on any layer
+  - FB trace 5.2 mm (it had been > 20 mm)
+  - the SW zone is a single island
+- **moto-4L final:** DRC 0, ERC 0/0, netlist 66/66.
