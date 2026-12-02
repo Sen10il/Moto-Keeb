@@ -71,6 +71,14 @@ pads are `3V3 G EN / D+ D- BT`. Flash over USB on these pads before potting; upd
 |---|---|---|
 | ![assembled](docs/pcb_3d.png) | ![bare top](docs/pcb_3d_bare_top.png) | ![bare bottom](docs/pcb_3d_bare_bottom.png) |
 
+**Copper layers** (top view, 2026-12-02 build):
+
+| 1. Top copper | 2. Inner 1 (GND plane) | 3. Inner 2 (3V3 fill + signals) | 4. Bottom (wire pads, seen from the top) |
+|---|---|---|---|
+| ![top](docs/layers/1_top_copper.png) | ![in1](docs/layers/2_inner1_gnd.png) | ![in2](docs/layers/3_inner2_3v3_and_signals.png) | ![bottom](docs/layers/4_bottom_wire_pads.png) |
+
+All four layers are also in `docs/pcb_layers.pdf`. `docs/assembly_top.pdf` shows every part with its designator.
+
 `docs/moto_ctl_3D_assembly.step` is the full assembly: board, mask, silk and all 81 parts, 26 × 22 × 3.9 mm.
 Use it to design the potting enclosure. Leave room for the wire bundle on the bottom and the u.FL plug on top
 (about 2.5 mm mated).
