@@ -209,11 +209,14 @@ def tw(s, size=1.27):
     return len(s) * size * 0.85
 
 
-def field_layout(X, Y, r, pts, ref, value):
-    """Reference/Value positions for small parts, from the pin geometry."""
+def field_layout(X, Y, r, pts, ref, value, core=None):
+    """Reference/Value positions for small parts, from the pin geometry. Parts with 3..8 pins put
+    both fields under the lowest thing they draw (pin, stub, label or power symbol): never on a pin."""
+    if core is not None and 3 <= len(pts) <= 8:
+        return {"Reference": (X, Y + core[3] + 1.9, None), "Value": (X, Y + core[3] + 4.2, None)}
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     if len(pts) == 2 and abs(xs[0] - xs[1]) > abs(ys[0] - ys[1]):       # horizontal 2-pin
-        return {"Reference": (X, Y - 4.7, None), "Value": (X, Y - 2.4, None)}
+        return {"Reference": (X, Y - 3.6, None), "Value": (X, Y + 3.6, None)}
     if len(pts) == 2:                                                   # vertical 2-pin
         if r in (90, 270):        # rotated symbol: only centred text is predictable
             return {"Reference": (X + 2.8 + tw(ref) / 2, Y - 0.9, None),
@@ -233,7 +236,44 @@ def label_w(net):
     return len(net) * 1.27 * 0.82 + 2.0
 
 
+SMALL_STUB = 5.08          # small parts: room for pin numbers and power arrows beside the body
+
+
+def stub_len(sh, p, num, r=0):
+    """Pin stub length. Small parts get 3.81 mm. On ICs, power-symbol pins are pushed out past the
+    widest net label on that side so the power symbol never lands on a neighbouring pin's label."""
+    if num in p["stub"]:
+        return p["stub"][num]
+    lp = lib_pins(sh.use(p["sym"]))
+    nums = {q["number"] for q in lp}
+    if len(nums) == 2:              # value text is centred under the body: keep power symbols beyond it
+        reach = max(abs(q["x"]) for q in lp)
+        need = tw(p["value"]) / 2 + 2.5 - reach
+        return max(SMALL_STUB, math.ceil(need / 1.27) * 1.27)
+    if len(nums) <= 4:
+        return SMALL_STUB
+    net = p["pins"].get(num)
+    if net not in D.POWER_SYMBOLS:
+        return STUB
+    me = next(q for q in lp if q["number"] == num)
+    side = out_dir(me["a"], r)
+    widest = max([label_w(p["pins"][q["number"]]) for q in lp
+                  if out_dir(q["a"], r) == side and p["pins"].get(q["number"]) not in (None, *D.POWER_SYMBOLS)]
+                 or [0.0])
+    return math.ceil((STUB + widest + 1.27) / 1.27) * 1.27
+
+
 def footprint_box(sh, p, r):
+    """Extent of a symbol + stubs + labels/power symbols + its field text, relative to its origin."""
+    x0, y0, x1, y1 = core_box(sh, p, r)
+    n = len({q["number"] for q in lib_pins(sh.use(p["sym"]))})
+    if 3 <= n <= 8:                       # fields sit under everything (see field_layout)
+        w = max(tw(p["ref"]), tw(p["value"])) / 2 + 1.0
+        return min(x0, -w), y0, max(x1, w), y1 + 6.0
+    return x0, y0, x1, y1
+
+
+def core_box(sh, p, r):
     """Extent of a symbol + stubs + labels/power symbols, relative to its origin."""
     lp = lib_pins(sh.use(p["sym"]))
     xs, ys = [0.0], [0.0]
@@ -241,7 +281,7 @@ def footprint_box(sh, p, r):
         pt = to_sheet(0, 0, r, q["x"], q["y"])
         d = out_dir(q["a"], r)
         net = p["pins"].get(q["number"])
-        stub = p["stub"].get(q["number"], STUB)
+        stub = stub_len(sh, p, q["number"], r)
         e = (pt[0] + d[0] * stub, pt[1] + d[1] * stub)
         xs += [pt[0], e[0]]
         ys += [pt[1], e[1]]
@@ -259,9 +299,11 @@ def footprint_box(sh, p, r):
                 ys.append(e[1] + d[1] * w)
     two = len({q["number"] for q in lp}) == 2
     if two:
-        ys += [-6.8, 4.0]
+        ys += [-5.2, 5.2]
+        xs += [-tw(p["value"]) / 2 - 1.0, tw(p["value"]) / 2 + 1.0]
     else:
         ys += [min(ys) - 3.0, max(ys) + 3.0]
+        pass
     return min(xs), min(ys), max(xs), max(ys)
 
 
@@ -332,7 +374,7 @@ def build():
             fields["MPN"] = p["mpn"]
         lp = lib_pins(sh.use(p["sym"]))
         pts = sorted({to_sheet(X, Y, r, q["x"], q["y"]) for q in lp})
-        fpos = field_layout(X, Y, r, pts, p["ref"], p["value"]) if lp else None
+        fpos = field_layout(X, Y, r, pts, p["ref"], p["value"], core_box(sh, p, r)) if lp else None
         pins = sh.place(p["sym"], p["ref"], p["value"], X, Y, r, fields, fpos, in_bom=p["bom"])
         missing = set(p["pins"]) - {q["number"] for q in pins}
         if missing:
@@ -350,7 +392,7 @@ def build():
             if len(nets) != 1 or None in nets:
                 raise SystemExit(f"{p['ref']} stacked pins disagree: {nets}")
             groups.append(dict(ref=p["ref"], nums=[q["number"] for q in qs], pt=pt, net=nets.pop(),
-                               d=out_dir(qs[0]["a"], r), stub=p["stub"].get(qs[0]["number"], STUB)))
+                               d=out_dir(qs[0]["a"], r), stub=stub_len(sh, p, qs[0]["number"], r)))
             allpts.setdefault(p["ref"], set()).add(pt)
 
     pwr = []
