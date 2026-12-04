@@ -22,7 +22,7 @@ What was decided and why. Newest decisions are at the bottom of each section.
 | Moved from RP2040 + QMK/Vial to ESP32 | QMK doesn't run on ESP32; WiFi is needed for the web UI. The gesture engine is custom (QMK-inspired). |
 | **ESP32-C3FH4X chip-down** (not a module, not an RP2040 or nRF52) | Smallest WiFi MCU in stock. The ESP8685 is discontinued. FH4X = the recommended revision, −40…105 °C. |
 | External antenna on u.FL | Potting resin detunes PCB antennas |
-| 4 layers, parts top only, **flying-lead SMD wire pads on the bottom**, 26 × 22 mm | "As small as physically possible". Potting is the strain relief. |
+| 4 layers, parts top only, **flying-lead SMD wire pads on the bottom**, 26 × 22 mm (28 × 24 since 2026-12-04, see below) | "As small as physically possible". Potting is the strain relief. |
 | **12 V front end blocks the load dump** (100 V+ P-FET cut-off at about 34 V), instead of a big clamping TVS | Survives ISO 16750-2 87 V without a 10 × 15 mm SM8S |
 | No fuse on the board | It can't be replaced once potted. **Use a 1 A inline fuse at the harness tap.** |
 | PhotoMOS (CPC1017N) for the garage and dashcam contacts | Isolated dry contacts, no coil, potting-friendly. Rated 85 °C (accepted). |
@@ -36,8 +36,18 @@ What was decided and why. Newest decisions are at the bottom of each section.
 | Input TVS D1 and C1 moved **after** the 1 kV reverse diode | Negative ISO 7637 pulses overloaded D1 (4.5 A against 2.7 A) |
 | Buck inductor 4.7 µH → **10 µH** (same footprint) | TI recommends 8.2 µH; avoids ripple and cold-crank sub-harmonics |
 | One via size (0.45 / 0.2 mm) | Freerouting made thin-annular vias on the HV class |
-| No silkscreen designators; an assembly drawing (`docs/assembly_top.pdf`) instead | Only 12 of 81 fit on a 26 × 22 mm board |
+| No silkscreen designators; an assembly drawing (`docs/assembly_top.pdf`) instead | Only 12 of 81 fit on the board |
 | Accepted: the board may reset during a very deep cold crank (< ~7 V) | Si2325DS Vgs(th) is up to −4.5 V; no affordable 150 V FET with a lower threshold |
+
+## Re-route without vias in pads (2026-12-04)
+
+| Decision | Why |
+|---|---|
+| **Hard build gate:** a router seed only counts as clean with 0 DRC violations, 0 unconnected and **0 vias touching a component pad** (`check_vias_in_pads.py` from the `pcb-design-check` skill) | An open via in a pad wicks solder out of the joint; JLC calls it "a major manufacturing defect". KiCad DRC doesn't flag a same-net via. The 26 × 22 board had 66 |
+| Freerouting runs with `--router.autorouter.via_in_pad=false --router.autorouter.via_touching_pad=false` | Freerouting 2.6 ignores the DSN `via_at_smd off` setting |
+| Only allowed vias in a pad: U2's 5 exposed-pad thermal vias, tented on the bottom | Standard QFN land pattern (JLC QFN guide, TI SLMA002H) |
+| U2 gets a 0.6 mm keep-clear ring during placement | Its 0.5 mm-pitch pins need room to step out to a via |
+| **Board 26 × 22 → 28 × 24 mm**, grown 1 mm per side per attempt | Scotty: let it grow, never more than 2 mm per attempt. 26 × 22 wouldn't place with the ring, 27 × 23 left 5 unrouted, 28 × 24 is clean (seed 7) |
 
 ## Repo and working rules
 

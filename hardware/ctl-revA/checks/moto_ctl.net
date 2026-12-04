@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/home/scotty/lever-switch/hardware/ctl-revA/moto_ctl.kicad_sch")
-    (date "2026-12-02T05:13:27+0000")
+    (date "2026-12-04T20:56:11+0000")
     (tool "Eeschema 9.0.9-9.0.9~ubuntu24.04.1")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block

@@ -1,7 +1,7 @@
 # Moto-keeb lever controller: rev A
 
 A potted, automotive-hardened controller for the motorcycle lever switches. It's built on an
-ESP32-C3 soldered directly to the board. **26 × 22 mm, 4 layers, all components on top, all wires
+ESP32-C3 soldered directly to the board. **28 × 24 mm, 4 layers, all components on top, all wires
 soldered to the bottom.**
 
 Hardening follows the WLED-Mobos `indoor-revA/README.md` "Phase 2: potted automotive" section.
@@ -53,7 +53,11 @@ pads are `3V3 G EN / D+ D- BT`. Flash over USB on these pads before potting; upd
 - DRC with schematic parity: 0 violations, 0 unconnected pads, 0 footprint errors (JLC 4-layer rules:
   0.12/0.12 mm, 0.45/0.2 mm vias).
 - Every LCSC part number was checked for stock on 2026-12-01. Datasheet pinouts were checked for U1, U2, the strap pins and the RF/crystal guidance.
-- Smallest clean size tried: 26 × 22 mm. 26 × 21 left 2 connections unrouted, and 25 × 21/22 would not place.
+- **No vias in component pads** (checked by `~/.claude/skills/pcb-design-check/scripts/check_vias_in_pads.py`,
+  a build gate). The only vias inside a pad are U2's 5 exposed-pad thermal vias, tented on the bottom.
+- **Size: 28 × 24 mm** (2026-12-04 re-route). The 26 × 22 board relied on 66 vias inside pads. Without them,
+  U2's 0.5 mm-pitch pins need a 0.6 mm fan-out ring, and the board grew in 1 mm steps: 26 × 22 wouldn't
+  place, 27 × 23 left 5 connections unrouted (2 seeds), and 28 × 24 routed clean with router seed 7.
 
 ## Things to check before ordering
 
@@ -79,7 +83,7 @@ pads are `3V3 G EN / D+ D- BT`. Flash over USB on these pads before potting; upd
 
 All four layers are also in `docs/pcb_layers.pdf`. `docs/assembly_top.pdf` shows every part with its designator.
 
-`docs/moto_ctl_3D_assembly.step` is the full assembly: board, mask, silk and all 81 parts, 26 × 22 × 3.9 mm.
+`docs/moto_ctl_3D_assembly.step` is the full assembly: board, mask, silk and all 81 parts, 28 × 24 × 3.9 mm.
 Use it to design the potting enclosure. Leave room for the wire bundle on the bottom and the u.FL plug on top
 (about 2.5 mm mated).
 
@@ -93,4 +97,5 @@ from the STEP.
 ## Regenerating
 
 `tools/build.sh` runs the whole flow (needs `~/eda`). Board size comes from `BOARD_W`/`BOARD_H`
-(26 × 22). `tools/try_sizes.sh 26x22 25x21` runs the size search.
+(default 28 × 24). If no router seed is clean it grows 1 mm per side per attempt (`GROW_STEPS`, `SEEDS`).
+A seed only counts as clean with 0 DRC violations, 0 unconnected and 0 vias in component pads.

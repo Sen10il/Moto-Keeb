@@ -1,0 +1,3 @@
+vias: 159; planned thermal vias in ['U2.33']: 5
+via HOLE inside a component pad: 0
+via copper ring touching a component pad: 0

@@ -5,7 +5,7 @@
 > pending Scotty's own review and the JLC bottom-rotation check.
 
 **Scope:**
-- **moto-keeb ctl-revA:** `hardware/ctl-revA`. ESP32-C3 lever controller, 26 × 22 mm, 4 layers.
+- **moto-keeb ctl-revA:** `hardware/ctl-revA`. ESP32-C3 lever controller, 26 × 22 mm at review (28 × 24 mm since the 2026-12-04 re-route, §8), 4 layers.
 - **WLED-Mobos moto-4L:** WS2815 strip controller with an ESP32-WROOM-32UE, 45 × 62 mm, 4 layers, double-sided.
 
 Both boards are potted motorcycle electronics. The hardening target is the WLED-Mobos "Phase 2" list:
@@ -434,3 +434,39 @@ The CPL now has 72 bottom parts, 14 of them polarised. The list is in `fab/CHECK
 - The JLC bottom-rotation check.
 - The bench tests in §5.
 - 17 designators don't fit on the silkscreen (10 top, 7 bottom); `docs/pcb_assembly_top.png` and `docs/pcb_assembly_bottom.png` show every part.
+
+---
+
+## 8. moto-keeb ctl-revA: re-route without vias in pads (2026-12-04)
+
+Running the new `pcb-design-check` gate on ctl-revA found **66 via holes inside component pads**:
+- 0402 GND pads;
+- the bottom wire pads;
+- D2;
+- 4 hand-placed vias inside J1's ground lugs.
+
+Scotty asked for a re-route using the moto-4L lessons, growing the board by no more than 2 mm per attempt.
+
+**Changes (all in the generator):**
+- Freerouting flags `via_in_pad=false` and `via_touching_pad=false`.
+- The stitching grid stays clear of every SMD pad.
+- J1 ground-lug vias are just outside the lugs; the RF shunt-cap GND vias moved 0.45 → 0.6 mm (clear of the 0201 pads).
+- The placer avoids pre-placed vias.
+- U2 (0.5 mm-pitch QFN) gets a 0.6 mm fan-out ring.
+- `build.sh` runs a seed and size loop. A seed is clean only with 0 DRC violations, 0 unconnected and 0 vias in
+  pads.
+
+**Sizes tried** (+1 mm per side each step):
+
+| Size | Result |
+|---|---|
+| 26 × 22 | Wouldn't place with the ring (9 unrouted without it) |
+| 27 × 23 | 5 unrouted (seeds 42, 7) |
+| **28 × 24** | Seed 42: 1 unrouted; **seed 7: clean** |
+
+**Verified:**
+- DRC 0 (schematic parity), 0 unconnected; ERC 0/0; netlist 57/57.
+- **0 vias in component pads.** The only vias in a pad are U2's 5 thermal vias, and the bottom-mask Gerber has no
+  openings at them.
+- U1's input cap C3 is 1.4 mm from VIN. The RF line is 4.7 mm.
+- No bottom-side assembly parts, so the JLC bottom-rotation issue doesn't apply to this board.

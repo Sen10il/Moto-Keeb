@@ -7,7 +7,7 @@ open the garage door, trigger the dashcam's emergency recording, and later will 
 
 | Path | What it is |
 |---|---|
-| `hardware/ctl-revA/` | **The controller PCB, rev A.** ESP32-C3 soldered directly to the board, 26 × 22 mm, 4 layers, automotive 12 V front end, built to be fully potted. KiCad project, generator scripts, JLC fab files (`fab/`), schematic and renders (`docs/`). Start with its [README](hardware/ctl-revA/README.md). |
+| `hardware/ctl-revA/` | **The controller PCB, rev A.** ESP32-C3 soldered directly to the board, 28 × 24 mm, 4 layers, automotive 12 V front end, built to be fully potted. KiCad project, generator scripts, JLC fab files (`fab/`), schematic and renders (`docs/`). Start with its [README](hardware/ctl-revA/README.md). |
 | `esp32/` | Firmware core in portable C++: QMK-style gesture engine (tap / double / triple / hold / tap-hold / chords), bindings, relay safety, WLED JSON commands, app logic. `make test` runs about 96k host-side checks. `src/` holds the PlatformIO firmware (currently set up for an ESP32-S3 dev board). |
 | `firmware/code.py` | Early bench prototype: CircuitPython on the RP2040 Pico (6-key matrix + encoder). |
 | `map_buttons.py`, `map_encoder.py`, `push.py`, `watch.py` | Bench tools for the Pico: find the button matrix and encoder wiring, push files over the REPL, watch the serial port. Results are in `button_map.json` and `encoder_raw.json`. |

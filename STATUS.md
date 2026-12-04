@@ -2,7 +2,7 @@
 
 | Part | Where | State |
 |---|---|---|
-| **Controller PCB, rev A** | `hardware/ctl-revA/` | **Designed and reviewed, not ordered.** ESP32-C3, 26 × 22 mm, 4 layers. DRC 0, ERC 0/0, netlist 57/57. JLC fab files in `fab/`. |
+| **Controller PCB, rev A** | `hardware/ctl-revA/` | **Designed and reviewed, not ordered.** ESP32-C3, 28 × 24 mm, 4 layers. Re-routed 2026-12-04 with no vias in component pads. DRC 0, ERC 0/0, netlist 57/57. JLC fab files in `fab/`. |
 | Design review | `hardware/DESIGN_REVIEW_2026-12-02.md` | Done. All moto-keeb findings fixed (see DECISIONS.md). |
 | Firmware core (gesture engine, bindings, relays, WLED commands) | `esp32/core/` | Written and tested on the host (`make test`, about 96k checks pass). |
 | Firmware for the board | `esp32/src/` | **Still targets an ESP32-S3 dev board.** It needs porting to the rev A board: C3 pin map and AUX ADC-ladder decode. **On hold (Scotty).** |

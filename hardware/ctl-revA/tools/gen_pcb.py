@@ -21,11 +21,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PCB = os.path.join(ROOT, f"{D.PROJECT}.kicad_pcb")
 OX, OY = 100.0, 50.0
 mm = pcbnew.FromMM
-W = float(os.environ.get("BOARD_W", 26.0))
-H = float(os.environ.get("BOARD_H", 22.0))
+W = float(os.environ.get("BOARD_W", 28.0))     # 28 x 24 since the 2026-12-04 no-via-in-pad re-route
+H = float(os.environ.get("BOARD_H", 24.0))
 EDGE = 0.3          # copper-to-edge
 PLANES = os.environ.get("PLANES", "GND")   # "GND": In2 is a routing layer, 3V3 poured after routing
 GROW = float(os.environ.get("GROW", 0.12))   # extra courtyard growth for routing room (each side)
+U2_RING = float(os.environ.get("U2_RING", 0.6))   # extra keep-clear around U2 for pin fan-out vias
 
 # ------------------------------------------------------------------ fixed placements (x, y, rot)
 UX, UY = W / 2 + 1.0, H / 2 - 1.0
@@ -146,9 +147,16 @@ def wire_pad_slots():
 
 def autoplace(board, fps, todo):
     placed = [(mm(OX + a), mm(OY + b), mm(OX + c), mm(OY + d)) for a, b, c, d in KEEP]
+    for v in board.GetTracks():              # pre-routed vias: no part may land on one (no via in pad)
+        if v.GetClass() == "PCB_VIA":
+            bb = v.GetBoundingBox()
+            g = mm(0.1)
+            placed.append((bb.GetLeft() - g, bb.GetTop() - g, bb.GetRight() + g, bb.GetBottom() + g))
     for f in fps.values():
         if f.GetReference() not in todo and not f.IsFlipped():
-            placed.append(crt(f, GROW))
+            # U2 (0.5 mm QFN) gets a fan-out ring: with no vias allowed in or touching pads, every pin
+            # needs room to step out to a via (2026-12-04 re-route; pcb-design-check gate 1)
+            placed.append(crt(f, GROW + (U2_RING if f.GetReference() == "U2" else 0)))
     netpos = {}
     for f in fps.values():
         if f.GetReference() in todo:
@@ -256,14 +264,15 @@ def pre_route(board, fps):
     seg(board, "/LNA_IN", (u[0] - 0.4, u[1]), u, 0.25)             # neck down into the 0.28 mm QFN pad
     for ref in ("C18", "C17"):                                       # shunt caps straight to the plane
         g = pad_xy(fps, ref, "2")
-        dx, dy = (0.45, 0) if ref == "C18" else (0, -0.45)
+        dx, dy = (0.6, 0) if ref == "C18" else (0, -0.6)        # via clear of the 0201 pad (no via in pad)
         seg(board, "GND", g, (g[0] + dx, g[1] + dy), 0.25)
         via(board, "GND", g[0] + dx, g[1] + dy)
-    for ref in ("J1",):                                              # connector ground lugs
-        for n in ("2", "3"):
-            g = pad_xy(fps, ref, n)
-            via(board, "GND", g[0], g[1] - 0.25)
-            via(board, "GND", g[0], g[1] + 0.25)
+    for n, side in (("2", 1), ("3", -1)):                            # connector ground lugs: vias just
+        g = pad_xy(fps, "J1", n)                                     # outside each lug's outer edge
+        x = g[0] + side * 0.9
+        for dy in (-0.45, 0.45):
+            seg(board, "GND", (g[0], g[1] + dy), (x, g[1] + dy), 0.3)
+            via(board, "GND", x, g[1] + dy)
     ux, uy = pad_xy(fps, "U2", "33")
     for dx, dy in ((0, 0), (-0.9, -0.9), (0.9, -0.9), (-0.9, 0.9), (0.9, 0.9)):
         via(board, "GND", ux + dx, uy + dy)
@@ -440,8 +449,8 @@ def stitch(board, pitch=1.6):
             if ok:
                 ok = zt.HitTestFilledArea(pcbnew.F_Cu, p, mm(r + 0.15)) and zb.HitTestFilledArea(pcbnew.B_Cu, p, mm(r + 0.15))
             if ok:
-                for pd in pads:
-                    if pd.GetNetname() != "GND" and pd.HitTest(p, mm(r + 0.3)):
+                for pd in pads:                       # no via in or touching any pad, GND pads included
+                    if pd.HitTest(p, mm(r + (0.3 if pd.GetNetname() != "GND" else 0.15))):
                         ok = False
                         break
             if ok:
