@@ -1,7 +1,8 @@
 # Design review: moto-keeb ctl-revA and WLED-Mobos moto-4L (2026-12-02)
 
-> **2026-12-04 second pass on moto-4L: see §7.** It found 5 open ACTION items (thermal margin and layout).
-> moto-4L is **not ready to order** until they're resolved.
+> **2026-12-04 second pass on moto-4L: see §7.** It found 5 ACTION items (thermal margin and layout). Scotty
+> approved the fixes the same day; they are applied, re-routed and verified (§7.8). moto-4L is order-ready
+> pending Scotty's own review and the JLC bottom-rotation check.
 
 **Scope:**
 - **moto-keeb ctl-revA:** `hardware/ctl-revA`. ESP32-C3 lever controller, 26 × 22 mm, 4 layers.
@@ -194,9 +195,8 @@ Scotty asked for a second pass. The first review (§1–§6) did **not** cover f
 This section covers those four, then everything else again. **It uses calculations only:** no SPICE, thermal
 or EMC simulation. Temperatures are estimates; the potted soak test (§5.6) is what proves them.
 
-**Status after this pass: moto-4L is NOT ready to order.** The board is electrically correct (every pin map
-checks out, DRC/ERC/netlist are clean). The open items are thermal margin and layout quality: S4, S6, S7, S8
-and S9 below.
+**Status:** when first written, this pass left 5 open items (S4, S6, S7, S8, S9). **All five are now FIXED**
+(§7.8, Scotty's approval 2026-12-04), and S11 plus the WLED current limit are documented.
 
 ### 7.1 Summary
 
@@ -205,14 +205,14 @@ and S9 below.
 | S1 | **Pin maps:** every IC, transistor and diode was checked against its datasheet pin table, and every footprint's pad numbers and pin-1 / cathode marks were checked: 14 part types (table 7.2) | **OK**: no errors |
 | S2 | LM74700 drives the gate to VCAP − ANODE ≤ 13.9 V; TI requires the FET's VGS rating to be ≥ 15 V. BUK9Y30-75B is ±15 V | **OK** |
 | S3 | **Bottom-side CPL rotation:** our "180 − angle" matches kicad-jlcpcb-tools and KiBot's JLC preset. KiCad's native export differs by 180° on bottom parts at 0°/180° | **CHECK at JLC**: 11 polarised parts listed in `fab/CHECK-BOTTOM-ROTATION-FIRST.txt` |
-| S4 | **Strip PTCs F2/F3 (mSMD200-16V) derate:** hold 2.00 A at 25 °C, 1.66 A at 50 °C, 1.45 A at 60 °C, 1.09 A at 70 °C. Full white = 1.75 A per strip, so they **nuisance-trip once the potting is above about 45 °C** | **ACTION**: BSMD1812-350-16V (C5301865), same 1812 footprint, no re-route |
-| S5 | F4 (mSMD075-16V, 5 V outputs) derates the same way: about 0.54 A at 60 °C | **NOTE**: document 5V_OUT as 0.5 A |
-| S6 | **ESP32-WROOM-32UE-N4 is rated −40…85 °C** (Espressif datasheet table 2). The potted block can reach about 70–80 °C at full load on a hot day (7.4) | **ACTION**: ESP32-WROOM-32UE-**H4** (C3013937, −40…105 °C), same footprint and pins, runs stock WLED |
-| S7 | **U2 thermal:** 1.5 W typ / 2.1 W worst at 3.5 A. U2's exposed pad has only **2 vias** (TI's land pattern uses an array). Estimated Tj 125–150 °C in a 60 °C potting, against a 176 °C shutdown | **ACTION** (layout): 6–9 vias in the EP. Plus set a WLED current limit (ABL) |
-| S8 | **Input-cap hot loop:** the nearest input capacitor is 6.3 mm from U2's VIN pin, 7.9 mm from U3's and 4.8 mm from U4's, all on the *other* side of the board through vias. TI's layout guidance for both parts is the input cap right at VIN/GND. This means more SW/VIN ringing and EMI | **ACTION** (layout): a 100 nF + 10 µF pair per regulator, same side, within about 2 mm |
-| S9 | **Open vias inside SMD pads:** about 30 vias sit inside small pads, apart from the intended thermal vias in U2/U3/U4's exposed pads. Examples: U2.2 (VIN), U8.2, U4.8, the U5 module pads 3/5/11/25/28, and 0603/SOT-23 pads. An unfilled via wicks solder out of the joint. DRC doesn't flag a same-net via | **ACTION**: re-route with Freerouting's `via_at_smd off`, or order JLC's filled/capped vias |
+| S4 | **Strip PTCs F2/F3 (mSMD200-16V) derate:** hold 2.00 A at 25 °C, 1.66 A at 50 °C, 1.45 A at 60 °C, 1.09 A at 70 °C. Full white = 1.75 A per strip, so they **nuisance-trip once the potting is above about 45 °C** | **FIXED**: BSMD1812-350-16V (C5301865), same 1812 footprint |
+| S5 | F4 (mSMD075-16V, 5 V outputs) derates the same way: about 0.54 A at 60 °C | **NOTE**: documented, 5V_OUT 0.5 A when hot |
+| S6 | **ESP32-WROOM-32UE-N4 is rated −40…85 °C** (Espressif datasheet table 2). The potted block can reach about 70–80 °C at full load on a hot day (7.4) | **FIXED**: ESP32-WROOM-32UE-**H4** (C3013937, −40…105 °C), same footprint and pins, runs stock WLED |
+| S7 | **U2 thermal:** 1.5 W typ / 2.1 W worst at 3.5 A. U2's exposed pad has only **2 vias** (TI's land pattern uses an array). Estimated Tj 125–150 °C in a 60 °C potting, against a 176 °C shutdown | **FIXED**: 6 vias in each of the U2/U3/U4 EPs; WLED ABL 2500 mA documented |
+| S8 | **Input-cap hot loop:** the nearest input capacitor is 6.3 mm from U2's VIN pin, 7.9 mm from U3's and 4.8 mm from U4's, all on the *other* side of the board through vias. TI's layout guidance for both parts is the input cap right at VIN/GND. This means more SW/VIN ringing and EMI | **FIXED**: re-placed (§7.8) |
+| S9 | **Open vias inside SMD pads:** about 30 vias sit inside small pads, apart from the intended thermal vias in U2/U3/U4's exposed pads. Examples: U2.2 (VIN), U8.2, U4.8, the U5 module pads 3/5/11/25/28, and 0603/SOT-23 pads. An unfilled via wicks solder out of the joint. DRC doesn't flag a same-net via | **FIXED**: 0 vias in component pads; enforced by a build gate (§7.8) |
 | S10 | **Copper current:** every strip-current path is on top copper (1 oz). The narrowest necks are VBAT_P 0.80 mm (about 2 mm long, 1.2 mΩ, 16 mW), V12→F2 0.87 mm at 1.75 A, SW 1.23 mm, VBAT_IN/F 1.58 mm. Pads join the zones solid (no thermal spokes). The return is the solid In1 GND plane | **OK** (7.5) |
-| S11 | OUT1/OUT2: 2 A worst case through one 0.3 mm via plus 0.6–1.2 mm 0.5 oz inner tracks. And the NCV8402 at 1 A per channel, hot (RDS(on) about 0.4 Ω at 5 V and 150 °C, θJA 77–157 °C/W), runs near its thermal shutdown in the potting | **NOTE**: rate the outputs **0.5 A continuous each** (1 A short-term). Add a second via if re-routing anyway |
+| S11 | OUT1/OUT2: 2 A worst case through one 0.3 mm via plus 0.6–1.2 mm 0.5 oz inner tracks. And the NCV8402 at 1 A per channel, hot (RDS(on) about 0.4 Ω at 5 V and 150 °C, θJA 77–157 °C/W), runs near its thermal shutdown in the potting | **NOTE**: outputs documented as **0.5 A continuous each** (1 A short-term) |
 | S12 | A strip DATA wire shorted to 12 V pushes about 14 mA through R21/R22 (470 Ω) and the BAT54S into the 5 V rail. That rail is almost unloaded (the ESP32 runs from 3.3 V), so it can rise above the 74AHCT's 7 V absolute maximum | **NOTE** (single fault): a BZT52C5V6-class zener on 5 V would hold it |
 | S13 | If U2's internal switch fails short, V12 = battery voltage (up to 14.4 V), above WS2815's 13.5 V maximum. D4 (SMBJ15A, Vbr ≥ 16.7 V) doesn't clamp at that level | **NOTE** (single fault, accepted) |
 | S14 | Logic bucks: the divider, inductor and output capacitors equal TI's reference table exactly (5 V: 24.9k, 2 × 22 µF, 22 µH; 3.3 V: 43.2k, 3 × 22 µF, 22 µH; RFBT 100k, so no CFF needed) | **OK** |
@@ -352,3 +352,85 @@ curve. That was flagged as gap 6 for moto-ultra.
 3. **Documentation:**
    - outputs 0.5 A continuous each; 5V_OUT 0.5 A;
    - a WLED ABL setting of about 2.5 A for potted use.
+
+### 7.8 Fixes applied and re-verified (2026-12-04, after Scotty's approval)
+
+Scotty approved the part swaps, the re-layout and a 2.5 A WLED limit for potted use. Everything was done in the
+generator (`tools/design.py`, `tools/gen_pcb.py`, `tools/build.sh`), so a rebuild keeps it.
+
+**Part swaps (BOM only):**
+- **F2, F3:** mSMD200-16V → **BSMD1812-350-16V (C5301865)**. Hold 2.98 / 2.66 / 2.35 / 1.88 / 1.55 A at
+  40 / 50 / 60 / 70 / 85 °C. R1max 35 mΩ, so 0.11 W each at 1.75 A. Same 1812 footprint.
+- **U5:** ESP32-WROOM-32UE-N4 → **-H4 (C3013937)**: same ESP32-D0WD-V3, 4 MB flash, no PSRAM, same 38-pad
+  footprint and pin-out, −40…105 °C. Stock WLED runs on it unchanged.
+  - JLC stock was 480 on 2026-12-04, enough for a prototype run.
+
+**Re-layout:**
+
+| Item | Before | After |
+|---|---|---|
+| U2 input caps | nearest 6.3 mm from VIN, bottom side, through vias | **C7 100 nF + C6 10 µF on top**, below VIN and on Q1's drain tab. C7's GND pad is 3.8 mm from D3's anode, so the Cin → U2 → D3 hot loop stays on top copper. D1 moved down 2.9 mm to make room |
+| U3 input caps | 7.9 mm, bottom | **C18 100 nF directly under PGND/VIN (2.3 mm), C17 10 µF under it (5.5 mm), both top** |
+| U4 input caps | 4.8 mm, bottom | **C24 100 nF directly under PGND/VIN (2.4 mm, top)**; C23 10 µF on the bottom, right under the IC (1.3 mm). U4 moved up 1 mm |
+| EP thermal vias | U2: 2, U3: 1, U4: 2 | **6 each** (0.6/0.3 mm, 1.0 × 1.2 mm grid, ≥ 0.35 mm inside the pad edge), tented on the bottom. The bottom-mask Gerber was checked: no openings at any of the 18 |
+| Vias in component pads | about 30 | **0**: Freerouting `router.autorouter.via_in_pad=false` and `via_touching_pad=false`, plus GND helpers that refuse pad positions, plus a post-route clean-up and a build gate |
+| VBAT_P Q1 → U2 neck | 0.80 mm | **1.20 mm** (U2's own lead is 0.6 mm) |
+| Power-zone continuity | DATA1 and a stitching via could cut a strip (found while testing) | A locked 0.5 mm spine track along every power-zone link, stitching vias kept out of the zones, and a build gate that each link is one piece of copper |
+
+**Thermal and copper re-check:**
+- 6 EP vias ≈ 176/6 ≈ 29 °C/W into the In1 plane (it was 88 °C/W with 2), so U2's θJA is now close to TI's
+  42 °C/W figure. With WLED limited to **2.5 A**:
+  - U2 loss ≈ 2.5² × 0.138 Ω × 0.84 + 0.08 ≈ **0.8 W**.
+  - Board total ≈ 3.2 W → potting ≈ air + 18 °C ≈ 63–68 °C in 45–50 °C air.
+  - U2 Tj ≈ 68 + 0.8 × 45 ≈ **105 °C** (176 °C shutdown).
+  - PTCs carry 1.25 A each against ≥ 1.88 A hold at 70 °C.
+  - The H4 module (105 °C) has about 35 °C of margin.
+- At a full 3.5 A unpotted on a bench, U2 runs at about 125–140 °C Tj, inside its rating.
+- **Copper necks (F.Cu zones, measured):**
+
+  | Path | Neck |
+  |---|---|
+  | VBAT_IN | 2.5 mm |
+  | VBAT_F | 1.3–2.5 mm |
+  | VBAT_P | 1.2 mm |
+  | SW | 1.3–1.5 mm |
+  | V12 → F2 | 2.0 mm |
+  | V12 → F3 | 2.5 mm |
+  | V12_O1/O2 | 2.5 mm |
+
+  All are short necks inside wide zones (§7.5 method).
+
+**JLC and via-in-pad, checked against several sources:**
+1. **JLC's QFN guide** (<https://jlcpcb.com/blog/ultimate-guide-to-qfn-package>):
+   - "An open via hole in a pad is a major manufacturing defect" (for component pads).
+   - Thermal-pad vias should be 0.3 mm drill / 0.6 mm pad on a 1.0–1.2 mm grid, "tented (covered) with solder
+     mask on the opposite side".
+   - That is exactly what this board now has. The component pads have none.
+2. **JLC's via-in-pad (POFV) guide** (<https://jlcpcb.com/help/article/via-in-pad-pofv-guide>):
+   - Filled and capped vias are automatic only on 6+ layers; on 4 layers it's a paid option.
+   - It isn't needed here, because no component pad has a via.
+3. **TI's PowerPAD note** (SLMA002H, <https://www.ti.com/lit/an/slma002h/slma002h.pdf>):
+   - Thermal vias of **0.33 mm drill or smaller** work well with 1 oz plating; ours are 0.3 mm.
+   - Plugged vias, or a mask cap on the component side, give the fewest voids. Tenting from the opposite side
+     (what we have) stops solder wicking through, with somewhat more voiding.
+4. **Practice** (EEVblog thread "Trying out via-in-a-pad at JLCPCB",
+   <https://www.eevblog.com/forum/manufacture/trying-out-via-in-a-pad-at-jlcpcb/>): plain 0.3 mm vias in QFN
+   thermal pads solder fine at JLC.
+
+None of these sources says JLC rejects thermal vias in an exposed pad. If its DFM review asks, answer that they
+are thermal vias, tented on the bottom.
+
+**Verification of the final board** (`tools/build.sh`, router seed 42):
+- DRC with schematic parity: **0 violations**, 0 unconnected, 0 footprint errors.
+- ERC 0/0. Netlist 66/66.
+- 0 vias in component pads; 18 thermal vias.
+- 0 power-zone breaks.
+
+The CPL now has 72 bottom parts, 14 of them polarised. The list is in `fab/CHECK-BOTTOM-ROTATION-FIRST.txt`.
+
+**Still open (unchanged):**
+- W2: an unsuppressed load dump relies on the bike's regulator.
+- S12/S13: single-fault notes.
+- The JLC bottom-rotation check.
+- The bench tests in §5.
+- 17 designators don't fit on the silkscreen (10 top, 7 bottom); `docs/pcb_assembly_top.png` and `docs/pcb_assembly_bottom.png` show every part.
