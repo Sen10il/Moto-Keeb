@@ -47,7 +47,7 @@ What was decided and why. Newest decisions are at the bottom of each section.
 | Freerouting runs with `--router.autorouter.via_in_pad=false --router.autorouter.via_touching_pad=false` | Freerouting 2.6 ignores the DSN `via_at_smd off` setting |
 | Only allowed vias in a pad: U2's 5 exposed-pad thermal vias, tented on the bottom | Standard QFN land pattern (JLC QFN guide, TI SLMA002H) |
 | U2 gets a 0.6 mm keep-clear ring during placement | Its 0.5 mm-pitch pins need room to step out to a via |
-| **Board 26 × 22 → 28 × 24 mm**, grown 1 mm per side per attempt | Scotty: let it grow, never more than 2 mm per attempt. 26 × 22 wouldn't place with the ring, 27 × 23 left 5 unrouted, 28 × 24 is clean (seed 7) |
+| **Board 26 × 22 → 28 × 24 mm**, grown 1 mm per side per attempt. **Approved by Scotty (2026-12-06)** | Scotty: let it grow, never more than 2 mm per attempt. 26 × 22 wouldn't place with the ring, 27 × 23 left 5 unrouted, 28 × 24 is clean (seed 7) |
 
 ## Repo and working rules
 
